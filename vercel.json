@@ -28,5 +28,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/oglavlenie",
+      "destination": "/#cases",
+      "permanent": false
+    },
+    {
+      "source": "/cases",
+      "destination": "/#cases",
+      "permanent": false
+    }
   ]
 }

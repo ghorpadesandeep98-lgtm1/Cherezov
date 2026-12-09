@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/support.js?v=3"></script>
+<script>
+(function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;if('scrollRestoration' in history)history.scrollRestoration='manual';
+var t=Date.now(),done=0;function go(){var e=document.getElementById(h);if(e){e.scrollIntoView({block:'start'});if(!done){done=1;setTimeout(go,900);setTimeout(go,2200);}return;}if(Date.now()-t<15000)setTimeout(go,120);}
+window.addEventListener('DOMContentLoaded',go);})();
+</script>
 </head>
 <body>
 <x-dc>
