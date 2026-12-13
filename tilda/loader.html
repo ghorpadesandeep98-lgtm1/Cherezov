@@ -1,0 +1,16 @@
+<div id="op-mount" style="min-height:100vh;background:#ECE9E5"></div>
+<script>
+(function(){
+var B='https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/';
+function load(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+function mascot(){var t0=Date.now();(function f(){var fr=document.querySelector('iframe[data-op-mascot]');
+ if(fr&&!fr.srcdoc){fetch(B+'mascot/index.html').then(function(r){return r.text();}).then(function(h){fr.srcdoc=h;});return;}
+ if(Date.now()-t0<20000)setTimeout(f,300);})();}
+function hash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=Date.now(),done=0;
+ (function go(){var e=document.getElementById(h);if(e){e.scrollIntoView({block:'start'});if(!done){done=1;setTimeout(go,900);setTimeout(go,2200);}return;}if(Date.now()-t<15000)setTimeout(go,120);})();}
+fetch(B+'tilda/app.html').then(function(r){return r.text();}).then(function(t){
+ document.getElementById('op-mount').outerHTML=t;
+ return load(B+'tilda/support.js');
+}).then(function(){mascot();hash();window.addEventListener('hashchange',hash);});
+})();
+</script>
