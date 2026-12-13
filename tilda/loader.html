@@ -8,7 +8,7 @@ function mascot(){var t0=Date.now();(function f(){var fr=document.querySelector(
  if(Date.now()-t0<20000)setTimeout(f,300);})();}
 function hash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=Date.now(),done=0;
  (function go(){var e=document.getElementById(h);if(e){e.scrollIntoView({block:'start'});if(!done){done=1;setTimeout(go,900);setTimeout(go,2200);}return;}if(Date.now()-t<15000)setTimeout(go,120);})();}
-fetch(B+'tilda/app.html').then(function(r){return r.text();}).then(function(t){
+fetch(B+'tilda/app.html',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){
  document.getElementById('op-mount').outerHTML=t;
  return load(B+'tilda/support.js');
 }).then(function(){mascot();hash();window.addEventListener('hashchange',hash);});
