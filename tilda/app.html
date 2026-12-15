@@ -48,6 +48,19 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 .awl{padding:10px 0!important}.awlt{font-size:15px!important;flex-basis:100%!important}.ev{padding:16px!important;gap:6px!important}.evt{font-size:18px!important}}
 .hm{grid-auto-flow:dense}.hm>.ph{grid-column:2;grid-row:2 / span 2}
 @media (max-width:760px){.hm{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hm>.ph{grid-column:1}.hm>.hide-d{display:none}}
+@media (max-width:760px){
+.g2m.wk,.g2m.fc{row-gap:22px!important}
+.wk .ttl,.fc .ttl{flex-direction:row!important;align-items:baseline!important;gap:10px!important;font-size:12px!important;padding:0 2px!important;margin-top:-4px}
+.wk .kt,.fc .kt{font-size:13px;white-space:nowrap;letter-spacing:-0.01em}
+.wk .kg,.fc .kg{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right;flex:1}
+.g2m.wk-brand,.g2m.wk-web,.g2m.wk-app,.g2m.wk-merch{grid-template-columns:minmax(0,1fr)!important;margin:0 -12px;row-gap:26px!important}
+.wk-brand .t,.wk-web .t,.wk-app .t,.wk-merch .t{border-radius:0}
+.wk-brand .ttl,.wk-web .ttl,.wk-app .ttl,.wk-merch .ttl{padding:0 14px!important}
+.g2m.wk-logo{gap:16px 6px!important}.wk-logo .ttl{flex-direction:column!important;gap:1px!important}.wk-logo .kg{text-align:left;font-size:11px}
+.fc{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px!important;margin:0 -12px;padding:0 12px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fc::-webkit-scrollbar{display:none}
+.fc>a{flex:0 0 86%;scroll-snap-align:center}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hin,.view{animation:none}.t img.ld{opacity:1}}
 @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g12>*{grid-column:1/-1!important}.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:760px){.dnav{display:none!important}.mnav{display:flex}.g2{grid-template-columns:minmax(0,1fr)!important}.g3{grid-template-columns:minmax(0,1fr)!important}.g2m{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hide-s{display:none!important}.ttl{flex-direction:column!important;align-items:flex-start!important}}
@@ -150,11 +163,11 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <a href="#works-{{ c.key }}" onClick="{{ c.go }}" class="lift" style="font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;background:#F4F4F2">{{ c.label }} <span style="opacity:.5">{{ c.count }}</span></a>
 </sc-for>
 </nav>
-<div class="g2m" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px) 8px;max-width:1424px;margin:0 auto">
+<div class="g2m fc" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px) 8px;max-width:1424px;margin:0 auto">
 <sc-for list="{{ featured }}" as="k" hint-placeholder-count="6">
 <a href="{{ k.href }}" onClick="{{ k.go }}" class="rv" style="display:flex;flex-direction:column;gap:12px">
 <span class="t"><img src="{{ k.img }}" alt="{{ k.title }}" loading="lazy"></span>
-<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span style="font-weight:600">{{ k.title }}</span><span style="color:#6E6E6A">{{ k.tag }}</span></span>
+<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span class="kt" style="font-weight:600">{{ k.title }}</span><span class="kg hide-s" style="color:#6E6E6A">{{ k.tag }}</span><span class="kg hide-d" style="color:#6E6E6A">{{ k.short }}</span></span>
 </a>
 </sc-for>
 </div>
@@ -286,12 +299,12 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <a href="#works-{{ c.key }}" onClick="{{ c.go }}" aria-current="{{ c.cur }}" style="font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};transition:background .3s">{{ c.label }} <span style="opacity:.5">{{ c.count }}</span></a>
 </sc-for>
 </nav>
-<div class="g2m" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px) 8px">
+<div class="g2m wk wk-{{ wk.key }}" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px) 8px">
 <sc-for list="{{ wItems }}" as="k" hint-placeholder-count="6">
 <a href="{{ k.href }}" target="{{ k.target }}" rel="noopener" onClick="{{ k.go }}" class="rv" style="display:flex;flex-direction:column;gap:12px">
 <sc-if value="{{ k.isImg }}" hint-placeholder-val="{{ true }}"><span class="t" style="background:{{ k.bg }}"><img src="{{ k.img }}" alt="{{ k.title }}" loading="lazy" style="object-fit:{{ k.fit }}"></span></sc-if>
 <sc-if value="{{ k.isVid }}" hint-placeholder-val="{{ false }}"><span class="t" style="background:#EEE9DF"><video src="{{ k.vid }}" poster="{{ k.img }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{ k.title }}"></video></span></sc-if>
-<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span style="font-weight:600">{{ k.title }}</span><span style="color:#6E6E6A">{{ k.tag }}</span></span>
+<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span class="kt" style="font-weight:600">{{ k.title }}</span><span class="kg hide-s" style="color:#6E6E6A">{{ k.tag }}</span><span class="kg hide-d" style="color:#6E6E6A">{{ k.short }}</span></span>
 </a>
 </sc-for>
 </div>
@@ -779,14 +792,14 @@ class Component extends DCLogic {
   }
 
   worksItems(cat) {
-    const caseItem = (id, img, tag, title) => { const c = CASES.find(x => x.id === id); return { title: title || c.name, tag, img: V + img + '.jpg', href: '#case-' + id, target: '_self', go: this.pv(() => this.go('case', id)), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' }; };
+    const caseItem = (id, img, tag, title) => { const c = CASES.find(x => x.id === id); return { title: title || c.name, tag, short: tag.replace(/^[^·]*·\s*/, ''), img: V + img + '.jpg', href: '#case-' + id, target: '_self', go: this.pv(() => this.go('case', id)), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' }; };
     if (cat === 'brand') return BRAND.map(([id, img, tag]) => caseItem(id, img, tag));
-    if (cat === 'logo') { const items = LOGOS.map(l => ({ src: V + l[2] + '.jpg', cap: `${l[0]} — ${l[1]}` })); return LOGOS.map((l, i) => ({ title: l[0], tag: l[1], img: V + l[2] + '.jpg', href: '#works-logo', target: '_self', go: this.pv(() => this.openLb(items, i, 'Логотипы')), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' })); }
+    if (cat === 'logo') { const items = LOGOS.map(l => ({ src: V + l[2] + '.jpg', cap: `${l[0]} — ${l[1]}` })); return LOGOS.map((l, i) => ({ title: l[0], tag: l[1], short: l[1], img: V + l[2] + '.jpg', href: '#works-logo', target: '_self', go: this.pv(() => this.openLb(items, i, 'Логотипы')), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' })); }
     if (cat === 'web') return [caseItem('jack-site', 'jack-site', 'Сайт · маркет напитков по подписке'), caseItem('svoboda', 'svoboda', 'Дизайн-система сайта'),
-      ...SITES.map(s => ({ title: s.name, tag: s.quote + ' ↗', img: `https://s.wordpress.com/mshots/v1/${encodeURIComponent(s.href)}?w=1600&h=1000`, href: s.href, target: '_blank', go: () => {}, isImg: true, isVid: false, fit: 'cover', bg: '#E2E2DE', vid: '' }))];
+      ...SITES.map(s => ({ title: s.name, tag: s.quote + ' ↗', short: s.quote + ' ↗', img: `https://s.wordpress.com/mshots/v1/${encodeURIComponent(s.href)}?w=1600&h=1000`, href: s.href, target: '_blank', go: () => {}, isImg: true, isVid: false, fit: 'cover', bg: '#E2E2DE', vid: '' }))];
     if (cat === 'app') return APPS.map(([id, img, tag]) => caseItem(id, img, tag));
     if (cat === 'merch') return MERCH.map(([id, img, title, tag]) => img === 'VIDEO'
-      ? { title, tag, img: V + 'mascot3d-poster.jpg', vid: V + 'mascot3d.mp4', href: '#case-mascot', target: '_self', go: this.pv(() => this.go('case', 'mascot')), isImg: false, isVid: true, fit: 'cover', bg: '#EEE9DF' }
+      ? { title, tag, short: tag, img: V + 'mascot3d-poster.jpg', vid: V + 'mascot3d.mp4', href: '#case-mascot', target: '_self', go: this.pv(() => this.go('case', 'mascot')), isImg: false, isVid: true, fit: 'cover', bg: '#EEE9DF' }
       : caseItem(id, img, tag, title));
     return [];
   }
@@ -797,7 +810,7 @@ class Component extends DCLogic {
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     const menuCats = CATS.map(c => ({ ...c, count: counts[c.key], go: this.pv(() => this.go('works', c.key)), cur: view === 'works' && cat === c.key ? 'page' : 'false', bg: view === 'works' && cat === c.key ? '#111' : '#F4F4F2', fg: view === 'works' && cat === c.key ? '#fff' : '#111' }));
     const featIds = ['kalka', 'noty', 'galereya', 'prostor', 'siluet', 'jack'];
-    const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
+    const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], short: b[2].replace(/^[^·]*·\s*/, ''), img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
     const heroIds = [['case','svoboda'],['case','galereya'],['case','prostor'],['case','noty'],['case','letopis'],['case','olha'],null,['works','logo'],['case','zelenyi'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','kalka'],['case','jack'],['case','siluet'],['works','logo']];
     const heroGo = Object.fromEntries(heroIds.map((x, i) => ['h' + i, x ? this.pv(() => this.go(x[0], x[1])) : null]));
     const wk = CATS.find(c => c.key === cat) || CATS[0];
