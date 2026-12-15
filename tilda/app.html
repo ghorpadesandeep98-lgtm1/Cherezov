@@ -29,8 +29,8 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .view{animation:fadeIn .5s ease both}
 .mnav{display:none}
-.hm{grid-auto-flow:dense}.hm>.ph{grid-column:1;grid-row:2 / span 2}
-@media (max-width:760px){.hm{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.hm{grid-auto-flow:dense}.hm>.ph{grid-column:2;grid-row:2 / span 2}
+@media (max-width:760px){.hm{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hm>.ph{grid-column:1}.hm>.hide-d{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hin,.view{animation:none}}
 @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g12>*{grid-column:1/-1!important}.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:760px){.dnav{display:none!important}.mnav{display:flex}.g2{grid-template-columns:minmax(0,1fr)!important}.g3{grid-template-columns:minmax(0,1fr)!important}.g2m{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hide-s{display:none!important}.ttl{flex-direction:column!important;align-items:flex-start!important}}
@@ -82,19 +82,19 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <a class="t hin" href="#case-galereya" onClick="{{ heroGo.h1 }}" style="animation-delay:0.10s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-galereya.jpg" alt="Галерея современного искусства"></a>
 <a class="t hin" href="#case-prostor" onClick="{{ heroGo.h2 }}" style="animation-delay:0.15s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-prostor.jpg" alt="Простор"></a>
 <a class="t hin" href="#case-noty" onClick="{{ heroGo.h3 }}" style="animation-delay:0.20s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-noty.jpg" alt="Ноты"></a>
-<a class="t hin" href="#case-siluet" onClick="{{ heroGo.h4 }}" style="animation-delay:0.25s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-siluet.jpg" alt="Силуэт"></a>
+<a class="t hin hide-d" href="#works-logo" onClick="{{ heroGo.h4 }}" style="animation-delay:0.25s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-06.jpg" alt="Природа проектирования"></a>
 <a class="t hin" href="#case-olha" onClick="{{ heroGo.h5 }}" style="animation-delay:0.30s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-olha.jpg" alt="Ольха"></a>
 <div class="t hin ph" style="aspect-ratio:auto;animation-delay:0.35s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/olga.jpg" alt="Ольга Пегушина" style="object-position:center 30%"></div>
-<a class="t hin" href="#case-jack" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-jack.jpg" alt="Джек Танкер"></a>
+<a class="t hin" href="#works-logo" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-07.jpg" alt="М и М"></a>
 <a class="t hin" href="#case-letopis" onClick="{{ heroGo.h8 }}" style="animation-delay:0.45s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-letopis.jpg" alt="Летопись"></a>
 <a class="t hin" href="#case-aura" onClick="{{ heroGo.h9 }}" style="animation-delay:0.50s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-aura.jpg" alt="Аура"></a>
 <a class="t hin" href="#case-kind" onClick="{{ heroGo.h10 }}" style="animation-delay:0.55s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-kind.jpg" alt="Kind Stories"></a>
 <a class="t hin" href="#case-gori" onClick="{{ heroGo.h11 }}" style="animation-delay:0.60s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-gori.jpg" alt="Гори Ясно"></a>
 <a class="t hin" href="#case-kultura" onClick="{{ heroGo.h12 }}" style="animation-delay:0.65s;background:#BFDF3C"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/kultura-logo.jpg" alt="Культура девелопмента"></a>
 <a class="t hin" href="#case-svoboda" onClick="{{ heroGo.h13 }}" style="animation-delay:0.70s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-10.jpg" alt="Свобода Слова"></a>
-<a class="t hin" href="#works-logo" onClick="{{ heroGo.h14 }}" style="animation-delay:0.75s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-07.jpg" alt="М и М"></a>
-<a class="t hin hide-s" href="#works-logo" onClick="{{ heroGo.h15 }}" style="animation-delay:0.80s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-06.jpg" alt="Природа проектирования"></a>
-<a class="t hin hide-s" href="#works-logo" onClick="{{ heroGo.h16 }}" style="animation-delay:0.85s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-04.jpg" alt="Калькулятор девелопера"></a>
+<a class="t hin" href="#case-jack" onClick="{{ heroGo.h14 }}" style="animation-delay:0.75s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-jack.jpg" alt="Джек Танкер"></a>
+<a class="t hin" href="#case-siluet" onClick="{{ heroGo.h15 }}" style="animation-delay:0.80s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/hero-siluet.jpg" alt="Силуэт"></a>
+<a class="t hin hide-d" href="#works-logo" onClick="{{ heroGo.h16 }}" style="animation-delay:0.85s"><img src="https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/logo-04.jpg" alt="Калькулятор девелопера"></a>
 </div>
 <div class="hin" style="animation-delay:.6s;margin:clamp(4px,.6vw,8px) auto 0;max-width:calc((100vh - 220px) * 3.2);background:#181818;border-radius:6px;padding:clamp(14px,1.8vw,26px) clamp(12px,2vw,32px);display:flex;align-items:center;gap:clamp(10px,3vw,40px);color:#fff">
 <span style="font-size:clamp(34px,6.4vw,104px);font-weight:600;letter-spacing:-0.06em;line-height:.82">Ольга</span>
@@ -735,7 +735,7 @@ class Component extends DCLogic {
     const menuCats = CATS.map(c => ({ ...c, count: counts[c.key], go: this.pv(() => this.go('works', c.key)), cur: view === 'works' && cat === c.key ? 'page' : 'false', bg: view === 'works' && cat === c.key ? '#111' : '#F4F4F2', fg: view === 'works' && cat === c.key ? '#fff' : '#111' }));
     const featIds = ['kalka', 'noty', 'galereya', 'prostor', 'siluet', 'jack'];
     const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
-    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],['case','siluet'],['case','olha'],null,['case','jack'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['works','logo'],['works','logo'],['works','logo']];
+    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],['works','logo'],['case','olha'],null,['works','logo'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['case','jack'],['case','siluet'],['works','logo']];
     const heroGo = Object.fromEntries(heroIds.map((x, i) => ['h' + i, x ? this.pv(() => this.go(x[0], x[1])) : null]));
     const wk = CATS.find(c => c.key === cat) || CATS[0];
     const cs = view === 'case' && caseId ? this.caseData(caseId) : null;
