@@ -765,12 +765,12 @@ class Component extends DCLogic {
       out.tiles = LOGOS.map((l, i) => ({ src: V + l[2] + '.jpg', name: l[0], sphere: l[1], bg: '#ddd', open: () => this.openLb(items, i, 'Логотипы') }));
     } else {
       const items = c.caps.map((cap, i) => ({ src: `https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/${c.dir}/${pad(i + 1)}.jpg`, cap }));
-      const all = items.map((it, i) => ({ ...it, t: `https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/${c.dir}/t/${pad(i + 1)}.webp`, n: pad(i + 1), open: () => this.openLb(items, i, c.name) }));
+      const all = items.map((it, i) => ({ ...it, n: pad(i + 1), open: () => this.openLb(items, i, c.name) }));
       out.cover = all[0]; out.rest = all.slice(1); out.count = String(all.length);
     }
     if (c.extra) {
       const ex = c.extra.caps.map((cap, i) => ({ src: `https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/${c.extra.dir}/${pad(i + 1)}.jpg`, cap }));
-      out.extra = ex.map((it, i) => ({ ...it, t: `https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/${c.extra.dir}/t/${pad(i + 1)}.webp`, open: () => this.openLb(ex, i, 'Джек Танкер · Мерч и носители') }));
+      out.extra = ex.map((it, i) => ({ ...it, open: () => this.openLb(ex, i, 'Джек Танкер · Мерч и носители') }));
     }
     return out;
   }
