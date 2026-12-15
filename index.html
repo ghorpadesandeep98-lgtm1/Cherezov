@@ -17,7 +17,7 @@ window.addEventListener('DOMContentLoaded',go);})();
 <title>Ольга Пегушина — бренд-стратег, маркетолог, дизайнер</title>
 <meta name="description" content="Портфолио Ольги Пегушиной: брендбуки, логотипы, сайты, коммуникационные стратегии ЖК.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@1,500;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root,[data-theme="light"]{--bg:#ECE9E5;--bg2:#E4E0DB;--ink:#16130F;--mute:#69625C;--mute2:#A39C95;--line:rgba(30,20,10,.12);--card:#F6F4F1;--track:rgba(30,20,10,.06);--glass:rgba(255,253,250,.42);--glassLine:rgba(255,255,255,.7);--acc:#E8541C;--accSoft:#F5B48F;--inv:#F6F4F1;color-scheme:light}
 html{scroll-behavior:smooth}
@@ -42,6 +42,9 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .view{animation:fadeIn .5s ease both}
 .mnav{display:none}
+@media (max-width:760px){.sc{padding:14px!important;min-height:0!important;gap:12px!important}.sct{font-size:21px!important}.scq{font-size:19px!important}.scb{height:128px!important;padding-top:10px!important}.scm{font-size:30px!important}
+.g3.awg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-top:24px!important}.aw{padding:12px!important;min-height:0!important;gap:14px!important}.awk{font-size:10px!important;flex-direction:column}.awb{font-size:17px!important;letter-spacing:-0.03em!important}.awt{font-size:11px!important;line-height:1.25}
+.awl{padding:10px 0!important}.awlt{font-size:15px!important;flex-basis:100%!important}.ev{padding:16px!important;gap:6px!important}.evt{font-size:18px!important}}
 .hm{grid-auto-flow:dense}.hm>.ph{grid-column:2;grid-row:2 / span 2}
 @media (max-width:760px){.hm{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hm>.ph{grid-column:1}.hm>.hide-d{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hin,.view{animation:none}}
@@ -186,10 +189,10 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 </div>
 <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
 <sc-for list="{{ strats }}" as="s" hint-placeholder-count="8">
-<button onClick="{{ s.open }}" class="lift rv" aria-label="Открыть стратегию {{ s.name }}" style="font:inherit;text-align:left;cursor:pointer;border:0;background:{{ s.bg }};color:{{ s.fg }};border-radius:6px;padding:clamp(14px,1.8vw,24px);min-height:clamp(240px,24vw,340px);display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+<button onClick="{{ s.open }}" class="lift rv sc" aria-label="Открыть стратегию {{ s.name }}" style="font:inherit;text-align:left;cursor:pointer;border:0;background:{{ s.bg }};color:{{ s.fg }};border-radius:6px;padding:clamp(14px,1.8vw,24px);min-height:clamp(240px,24vw,340px);display:flex;flex-direction:column;justify-content:space-between;gap:16px">
 <span style="display:flex;justify-content:space-between;width:100%;font-size:12px;opacity:.75"><span>( {{ s.n }} )</span><span>{{ s.city }}</span></span>
-<span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-0.045em;line-height:1">{{ s.name }}</span><span style="font-size:clamp(14px,1.4vw,19px);font-weight:500;letter-spacing:-0.02em;line-height:1.2">«{{ s.idea }}»</span></span>
-<span style="display:flex;flex-direction:column;gap:4px;width:100%;border-top:1px solid {{ s.line }};padding-top:12px"><span style="font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-0.06em;line-height:.95">{{ s.big }}</span><span style="font-size:13px;opacity:.8">{{ s.cap }}</span><span style="font-size:13px;font-weight:600;margin-top:8px">Открыть стратегию →</span></span>
+<span style="display:flex;flex-direction:column;gap:10px;flex-grow:1"><span class="sct" style="font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-0.045em;line-height:1">{{ s.name }}</span><span class="scq" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,1.9vw,27px);font-weight:600;letter-spacing:-0.01em;line-height:1.05">«{{ s.idea }}»</span></span>
+<span class="scb" style="display:flex;flex-direction:column;gap:4px;width:100%;height:clamp(150px,13vw,172px);flex-shrink:0;border-top:1px solid {{ s.line }};padding-top:12px"><span class="scm" style="font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-0.06em;line-height:.95">{{ s.big }}</span><span style="font-size:13px;opacity:.8;line-height:1.3">{{ s.cap }}</span><span style="font-size:13px;font-weight:600;margin-top:auto">Открыть стратегию →</span></span>
 </button>
 </sc-for>
 </div>
@@ -202,27 +205,27 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <h3 style="margin:0;font-size:clamp(34px,3.6vw,48px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Награды<br><span style="color:#8E8E89">и громкие проекты</span></h3>
 <p style="margin:0;max-width:380px;font-size:14px;line-height:1.55;color:#6E6E6A">Эти награды мы завоевали вместе с моей командой в «Железно» — участие в отраслевых премиях входило в мои задачи.</p>
 </div>
-<div class="g3 rv" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px">
+<div class="g3 rv awg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px">
 <sc-for list="{{ topAwards }}" as="a" hint-placeholder-count="3">
-<div style="background:#111;color:#fff;border-radius:6px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
-<span style="display:flex;justify-content:space-between;font-size:12px;color:#A5A5A0"><span>( {{ a.org }} )</span><span>{{ a.y }}</span></span>
-<span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(30px,3vw,40px);font-weight:600;letter-spacing:-0.05em;line-height:.95">{{ a.big }}</span><span style="font-size:15px;color:#E6E6E1">{{ a.t }}</span></span>
+<div class="aw" style="background:#111;color:#fff;border-radius:6px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<span class="awk" style="display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#A5A5A0"><span>( {{ a.org }} )</span><span>{{ a.y }}</span></span>
+<span style="display:flex;flex-direction:column;gap:10px"><span class="awb" style="font-size:clamp(30px,3vw,40px);font-weight:600;letter-spacing:-0.05em;line-height:.95">{{ a.big }}</span><span class="awt" style="font-size:15px;color:#E6E6E1">{{ a.t }}</span></span>
 </div>
 </sc-for>
 </div>
 <div class="rv" style="border-top:1px solid #C9C9C4;margin-top:8px">
 <sc-for list="{{ moreAwards }}" as="a" hint-placeholder-count="5">
-<div style="display:flex;gap:16px 24px;align-items:baseline;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #C9C9C4">
-<span style="font-size:17px;font-weight:600;flex:1 1 300px">{{ a.t }}</span>
+<div class="awl" style="display:flex;gap:4px 24px;align-items:baseline;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #C9C9C4">
+<span class="awlt" style="font-size:17px;font-weight:600;flex:1 1 300px">{{ a.t }}</span>
 <span style="font-size:14px;color:#6E6E6A">{{ a.d }}</span>
 </div>
 </sc-for>
 </div>
 <div class="g2 rv" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:40px">
 <sc-for list="{{ events2 }}" as="e" hint-placeholder-count="2">
-<div style="background:#F4F4F2;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<div class="ev" style="background:#F4F4F2;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px">
 <span style="font-size:12px;color:#6E6E6A">( {{ e.k }} )</span>
-<span style="font-size:22px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">{{ e.t }}</span>
+<span class="evt" style="font-size:22px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">{{ e.t }}</span>
 <span style="font-size:15px;line-height:1.55;color:#4A4A46">{{ e.d }}</span>
 </div>
 </sc-for>
