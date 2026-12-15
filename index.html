@@ -15,473 +15,335 @@ window.addEventListener('DOMContentLoaded',go);})();
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ольга Пегушина — бренд-стратег, маркетолог, дизайнер</title>
-<link href="/vendor/fonts.css" rel="stylesheet">
-<link rel="preload" href="/vendor/react.production.min.js" as="script">
-<link rel="preload" href="/vendor/react-dom.production.min.js" as="script">
-<link rel="preload" href="/vendor/babel.min.js" as="script">
+<meta name="description" content="Портфолио Ольги Пегушиной: брендбуки, логотипы, сайты, коммуникационные стратегии ЖК.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root,[data-theme="light"]{--bg:#ECE9E5;--bg2:#E4E0DB;--ink:#16130F;--mute:#69625C;--mute2:#A39C95;--line:rgba(30,20,10,.12);--card:#F6F4F1;--track:rgba(30,20,10,.06);--glass:rgba(255,253,250,.42);--glassLine:rgba(255,255,255,.7);--acc:#E8541C;--accSoft:#F5B48F;--inv:#F6F4F1;color-scheme:light}
-[data-theme="dark"]{--bg:#121110;--bg2:#1A1816;--ink:#F2EEE9;--mute:#A79F97;--mute2:#5E5852;--line:rgba(255,240,225,.12);--card:#1D1B19;--track:rgba(255,240,225,.07);--glass:rgba(32,28,25,.45);--glassLine:rgba(255,240,225,.14);--acc:#F2672E;--accSoft:#8A3A18;--inv:#16130F;color-scheme:dark}
-@media (prefers-color-scheme:dark){[data-theme="auto"]{--bg:#121110;--bg2:#1A1816;--ink:#F2EEE9;--mute:#A79F97;--mute2:#5E5852;--line:rgba(255,240,225,.12);--card:#1D1B19;--track:rgba(255,240,225,.07);--glass:rgba(32,28,25,.45);--glassLine:rgba(255,240,225,.14);--acc:#F2672E;--accSoft:#8A3A18;--inv:#16130F;color-scheme:dark}}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:#E8E8E6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 *{box-sizing:border-box}
-a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
-a:hover{color:var(--acc)}
-::selection{background:var(--acc);color:#fff}
-@keyframes floatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-22px,0)}}
-@keyframes floatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(14px,16px,0)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:640px){
-[data-rail]{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:10px!important;margin-inline:-16px;padding:0 16px 6px;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-[data-rail]::-webkit-scrollbar{display:none}
-[data-rail]>figure{flex:0 0 82%;min-width:0;scroll-snap-align:start;grid-row:auto!important}
-[data-rail]>figure:has(video){flex-basis:56%}
-[data-logos]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important}
-[data-logos] figcaption{flex-direction:column!important;gap:0!important;font-size:13px!important}
-[data-logos] figcaption span:last-child{text-align:left!important}
-}
+a{color:inherit;text-decoration:none}
+::selection{background:#F0501E;color:#fff}
+.t{border-radius:6px;overflow:hidden;position:relative;aspect-ratio:16 / 10;background:#1d1d1d;display:block}
+.t img,.t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+a.t:hover img,a:hover>.t img{transform:scale(1.035)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;font-weight:600;border-radius:999px;transition:transform .3s,background .3s}
+.pill:hover{transform:translateY(-2px);background:#F0501E;color:#111}
+.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.nl{position:relative;padding:8px 2px}
+.nl:after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl:hover:after{transform:scaleX(1)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hin{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.view{animation:fadeIn .5s ease both}
+.mnav{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hin,.view{animation:none}}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g12>*{grid-column:1/-1!important}.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){.dnav{display:none!important}.mnav{display:flex}.g2{grid-template-columns:minmax(0,1fr)!important}.g3{grid-template-columns:minmax(0,1fr)!important}.g2m{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hide-s{display:none!important}.ttl{flex-direction:column!important;align-items:flex-start!important}}
 </style>
 </helmet>
-<div data-theme="{{ theme }}" style="background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,sans-serif;font-size:clamp(15px,1.2vw + 11px,17px);line-height:1.5;min-height:100vh;overflow-x:clip">
-<button type="button" aria-label="Наверх" onClick="{{ toTop }}" style="position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);transition:opacity .25s,transform .25s,background .2s;opacity:{{ topOp }};transform:translateY({{ topY }});pointer-events:{{ topPe }}" style-hover="background:var(--acc);color:#fff;border-color:var(--acc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<div data-theme="light" style="font-family:'Golos Text',sans-serif;color:#111;background:#E8E8E6;min-height:100vh;letter-spacing:-0.01em">
 
-<header style="position:sticky;top:0;z-index:50;padding:calc(10px + env(safe-area-inset-top)) clamp(12px,3vw,32px) 10px;background:var(--glass);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border-bottom:1px solid var(--line)">
-  <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-    <a href="#top" onClick="{{ goTop }}" style="font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD2AE,#F27A38 55%,#B8410F);flex:none"></span>Ольга Пегушина</a>
-    <nav style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;display:{{ hdr.navDisplay }}">
-      <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--track);order:{{ hdr.tabsOrder }};flex:{{ hdr.tabsFlex }}">
-        <button onClick="{{ showPortfolio }}" style="flex:1;font:inherit;font-size:15px;border:0;cursor:pointer;padding:9px 16px;border-radius:10px;background:{{ tabA.bg }};color:var(--ink);box-shadow:{{ tabA.sh }};min-height:40px">Портфолио</button>
-        <button onClick="{{ showResume }}" style="flex:1;font:inherit;font-size:15px;border:0;cursor:pointer;padding:9px 16px;border-radius:10px;background:{{ tabB.bg }};color:var(--ink);box-shadow:{{ tabB.sh }};min-height:40px">Резюме</button>
-      </div>
-      <a href="#contacts" style="font-size:15px;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--inv);text-decoration:none;min-height:40px;display:flex;align-items:center">Связаться</a>
-    </nav>
-  </div>
+<!-- ШАПКА -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(17,17,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff">
+<div style="padding:12px clamp(16px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;font-weight:500">
+<a href="#top" onClick="{{ goHomeTop }}" style="font-size:15px;font-weight:600">Ольга Пегушина ®</a>
+<nav class="dnav" style="display:flex;gap:26px;align-items:center" aria-label="Главное меню">
+<button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font:inherit;color:#fff;background:{{ menuBg }};border:0;cursor:pointer;padding:8px 14px;border-radius:999px">Работы <span style="opacity:.55">({{ total }})</span></button>
+<a class="nl" href="#about" onClick="{{ nav.about }}">Обо мне</a>
+<a class="nl" href="#strategies" onClick="{{ nav.strategies }}">Стратегии ЖК</a>
+<a class="nl" href="#resume" onClick="{{ goResume }}">Резюме</a>
+<a href="#contact" onClick="{{ nav.contact }}" style="background:#F0501E;color:#111;padding:9px 16px;border-radius:999px;font-weight:600">Обсудить проект</a>
+</nav>
+<button class="mnav" onClick="{{ toggleMenu }}" aria-label="Меню" aria-expanded="{{ menuOpen }}" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="#fff" stroke-width="1.6"></path></svg></button>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:100%;padding:0 clamp(8px,2vw,24px)">
+<div style="max-width:720px;margin-left:auto;background:#F4F4F2;color:#111;border-radius:14px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:4px;animation:fadeUp .35s ease both">
+<sc-for list="{{ menuCats }}" as="c" hint-placeholder-count="5">
+<a href="#works-{{ c.key }}" onClick="{{ c.go }}" class="lift" style="display:flex;align-items:center;gap:14px;padding:8px;border-radius:10px;background:#fff">
+<span style="width:96px;height:60px;border-radius:6px;overflow:hidden;flex-shrink:0;background:#ddd"><img src="{{ c.thumb }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+<span style="font-size:20px;font-weight:600;letter-spacing:-0.03em">{{ c.label }}</span>
+<span style="font-size:13px;color:#6E6E6A">({{ c.count }})</span>
+<span class="hide-s" style="margin-left:auto;font-size:13px;color:#6E6E6A;padding-right:8px">{{ c.desc }}</span>
+</a>
+</sc-for>
+<div class="mnav" style="flex-direction:column;padding:8px 8px 4px;gap:2px">
+<a href="#about" onClick="{{ nav.about }}" style="font-size:26px;font-weight:600;padding:8px 0;border-top:1px solid #DDD">Обо мне</a>
+<a href="#strategies" onClick="{{ nav.strategies }}" style="font-size:26px;font-weight:600;padding:8px 0;border-top:1px solid #DDD">Стратегии ЖК</a>
+<a href="#resume" onClick="{{ goResume }}" style="font-size:26px;font-weight:600;padding:8px 0;border-top:1px solid #DDD">Резюме</a>
+<a href="#contact" onClick="{{ nav.contact }}" class="pill" style="justify-content:center;padding:16px;margin-top:8px;background:#F0501E;color:#111">Давайте знакомиться</a>
+</div>
+</div>
+</div>
+</sc-if>
 </header>
 
-<sc-if value="{{ isPortfolio }}" hint-placeholder-val="{{ true }}">
-<main id="top">
+<!-- ======== ГЛАВНАЯ ======== -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="view">
+<section id="top" style="background:#111;padding:8px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.6vw,8px)">
+<a class="t hin" href="#case-kalka" onClick="{{ heroGo.h0 }}" style="animation-delay:0.05s"><img src="img/v2/hero-kalka.jpg" alt="Калька"></a>
+<a class="t hin" href="#case-galereya" onClick="{{ heroGo.h1 }}" style="animation-delay:0.10s"><img src="img/v2/hero-galereya.jpg" alt="Галерея современного искусства"></a>
+<a class="t hin" href="#case-prostor" onClick="{{ heroGo.h2 }}" style="animation-delay:0.15s"><img src="img/v2/hero-prostor.jpg" alt="Простор"></a>
+<a class="t hin" href="#case-noty" onClick="{{ heroGo.h3 }}" style="animation-delay:0.20s"><img src="img/v2/hero-noty.jpg" alt="Ноты"></a>
+<div class="t hin" style="grid-row:span 2;aspect-ratio:auto;animation-delay:0.25s"><img src="img/v2/olga.jpg" alt="Ольга Пегушина" style="object-position:center 30%"></div>
+<a class="t hin" href="#case-siluet" onClick="{{ heroGo.h5 }}" style="animation-delay:0.30s"><img src="img/v2/hero-siluet.jpg" alt="Силуэт"></a>
+<a class="t hin" href="#case-olha" onClick="{{ heroGo.h6 }}" style="animation-delay:0.35s"><img src="img/v2/hero-olha.jpg" alt="Ольха"></a>
+<a class="t hin" href="#case-jack" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="img/v2/hero-jack.jpg" alt="Джек Танкер"></a>
+<a class="t hin" href="#case-letopis" onClick="{{ heroGo.h8 }}" style="animation-delay:0.45s"><img src="img/v2/hero-letopis.jpg" alt="Летопись"></a>
+<a class="t hin" href="#case-aura" onClick="{{ heroGo.h9 }}" style="animation-delay:0.50s"><img src="img/v2/hero-aura.jpg" alt="Аура"></a>
+<a class="t hin" href="#case-kind" onClick="{{ heroGo.h10 }}" style="animation-delay:0.55s"><img src="img/v2/hero-kind.jpg" alt="Kind Stories"></a>
+<a class="t hin" href="#case-gori" onClick="{{ heroGo.h11 }}" style="animation-delay:0.60s"><img src="img/v2/hero-gori.jpg" alt="Гори Ясно"></a>
+<a class="t hin" href="#case-kultura" onClick="{{ heroGo.h12 }}" style="animation-delay:0.65s;background:#BFDF3C"><img src="img/v2/kultura-logo.jpg" alt="Культура девелопмента"></a>
+<a class="t hin" href="#case-svoboda" onClick="{{ heroGo.h13 }}" style="animation-delay:0.70s"><img src="img/v2/logo-10.jpg" alt="Свобода Слова"></a>
+<a class="t hin" href="#works-logo" onClick="{{ heroGo.h14 }}" style="animation-delay:0.75s"><img src="img/v2/logo-07.jpg" alt="М и М"></a>
+</div>
+<div class="hin" style="animation-delay:.6s;margin-top:clamp(4px,.6vw,8px);background:#181818;border-radius:6px;padding:clamp(14px,2.4vw,34px) clamp(12px,2vw,32px);display:flex;align-items:center;gap:clamp(10px,3vw,40px);color:#fff">
+<span style="font-size:clamp(34px,8.6vw,128px);font-weight:600;letter-spacing:-0.06em;line-height:.82">Ольга</span>
+<span style="flex-grow:1;height:clamp(2px,.25vw,3px);background:#fff"></span>
+<span style="font-size:clamp(34px,8.6vw,128px);font-weight:600;letter-spacing:-0.06em;line-height:.82;white-space:nowrap">Пегушина<sup style="font-size:.3em;vertical-align:top;margin-left:6px">®</sup></span>
+</div>
+</section>
 
-  <section style="position:relative;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) clamp(48px,7vw,96px);overflow:hidden">
-    <div style="position:absolute;inset:0;pointer-events:none">{{ heroBlobs }}</div>
-    <div style="position:relative;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)">
-      <div style="padding:clamp(24px,5vw,72px);border-radius:clamp(24px,3vw,40px);background:var(--glass);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid var(--glassLine);box-shadow:0 40px 100px -40px rgba(140,50,10,.35);display:flex;flex-direction:column;gap:clamp(20px,3vw,36px)">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Бренд-стратег · маркетолог · дизайнер · экс-руководитель маркетинга «Железно»</div>
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(16px,3vw,40px)">
-          <h1 style="margin:0;min-width:0;font-weight:500;font-size:clamp(31px,7.2vw,109px);line-height:.92;letter-spacing:-0.05em">Ольга<br>Пегушина</h1>
-          <figure style="margin:0;flex:none;position:relative;width:clamp(84px,11vw,150px)">
-            <img src="img/olga.webp" alt="Ольга Пегушина" width="232" height="290" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:clamp(16px,2vw,26px);box-shadow:0 30px 60px -30px rgba(140,40,10,.55)">
-            <span style="position:absolute;left:-10px;bottom:12%;padding:6px 10px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glassLine);font-size:clamp(11px,1vw,13px);white-space:nowrap;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#3BB36B"></span>беру проекты</span>
-          </figure>
-        </div>
-        <p style="margin:0;max-width:980px;font-size:clamp(21px,3.02vw,44px);line-height:1.06;letter-spacing:-0.035em;font-weight:500;text-wrap:balance">Делаю бренды со смыслом, <span style="color:var(--mute2)">в которые влюбляются с первого взгляда.</span></p>
-        <p style="margin:0;max-width:720px;color:var(--mute);font-size:clamp(16px,1.3vw,18px);text-wrap:pretty">В маркетинге с 2013 года. Семь лет работала в маркетинге девелопера «Железно»: прошла путь от менеджера по цифровому маркетингу до руководителя отдела маркетинга. Сейчас я в декрете и веду личную практику: стратегический маркетинг (коммерческие и коммуникационные стратегии, запуск и перезапуск маркетинга проектов) и брендинг (бренд-платформы, брендбуки, лендинги). Здесь собраны оба направления.</p>
-      </div>
+<section class="rv" style="max-width:780px;margin:0 auto;padding:clamp(32px,8vw,120px) clamp(16px,3vw,32px) 0;text-align:center">
+<div style="font-size:12px;color:#6E6E6A">( Ольга Пегушина ® )</div>
+<p style="margin:20px 0 0;font-size:clamp(17px,2.2vw,30px);line-height:1.25;font-weight:500;letter-spacing:-0.025em">Ольга Пегушина ® — бренд-стратег, маркетолог и дизайнер. Делаю бренды со смыслом, в которые влюбляются с первого взгляда — и которые продают.</p>
+<a href="#contact" onClick="{{ nav.contact }}" class="pill" style="margin-top:32px;font-size:15px;padding:14px 24px"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>Обсудить проект</a>
+</section>
+<div class="g2 rv" style="max-width:1100px;margin:clamp(32px,6vw,90px) auto 0;padding:0 clamp(16px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="background:#F4F4F2;border-radius:6px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px">
+<span style="font-size:12px;color:#6E6E6A">( В найме · 2019 — сейчас )</span>
+<span style="font-size:24px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">Девелопер «Железно»</span>
+<span style="font-size:15px;line-height:1.55;color:#3A3A37">Прошла путь от менеджера по цифровому маркетингу до руководителя отдела маркетинга: бренд, лидогенерация, команда из 40 человек, запуск четырёх новых регионов. С июля 2025 — в декрете.</span>
+<a href="#strategies" onClick="{{ nav.strategies }}" class="nl" style="font-size:14px;font-weight:600;margin-top:auto;align-self:flex-start">Стратегии ЖК ↓</a>
+</div>
+<div style="background:#111;color:#fff;border-radius:6px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px">
+<span style="font-size:12px;color:#A5A5A0">( Личная практика · с 2025 )</span>
+<span style="font-size:24px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">Декрет — не пауза, а новый формат работы</span>
+<span style="font-size:15px;line-height:1.55;color:#D2D2CD">В декрете офис и планёрки на паузе, а 13 лет маркетинга — со мной. Беру проекты напрямую: малый и средний бизнес, девелоперы, архитектурные бюро, маркеты напитков. Многие работы под NDA, поэтому здесь — только то, что можно показывать открыто.</span>
+<a href="#portfolio" onClick="{{ nav.portfolio }}" class="nl" style="font-size:14px;font-weight:600;margin-top:auto;align-self:flex-start">Кейсы практики ↓</a>
+</div>
+</div>
 
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div style="display:flex;align-items:flex-end;gap:clamp(3px,0.6vw,8px);height:56px">
-          <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="14">
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%">
-              <sc-if value="{{ t.dot }}"><span style="width:12px;height:12px;border-radius:50%;background:var(--ink)"></span></sc-if>
-              <span style="width:2px;height:{{ t.h }};border-radius:2px;background:{{ t.c }}"></span>
-            </div>
-          </sc-for>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute);letter-spacing:.06em">
-          <span>2013</span><span>2019 · «Железно»</span><span>2025 · своя практика</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:8px">
-          <div style="display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:1px solid var(--line)"><span style="font-size:clamp(41px,5.6vw,77px);font-weight:400;letter-spacing:-0.05em;line-height:1">13 лет</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)">в маркетинге, с 2013 года</span></div>
-          <div style="display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:1px solid var(--line)"><span style="font-size:clamp(41px,5.6vw,77px);font-weight:400;letter-spacing:-0.05em;line-height:1">7 лет</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)">в девелопере «Железно», 2019–2025</span></div>
-          <div style="display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:1px solid var(--line)"><span style="font-size:clamp(41px,5.6vw,77px);font-weight:400;letter-spacing:-0.05em;line-height:1;color:var(--acc)">30+</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)">брендбуков и логобуков</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="portfolio" style="scroll-margin-top:70px;padding:clamp(64px,10vw,150px) clamp(8px,2vw,32px) 0">
+<div class="rv" style="text-align:center">
+<div style="font-size:12px;color:#6E6E6A">( Личная практика · 2025—2026 )</div>
+<h2 style="margin:16px 0 0;font-size:clamp(44px,10.5vw,150px);font-weight:600;letter-spacing:-0.065em;line-height:.88">Последние<br>проекты</h2>
+</div>
+<nav class="rv" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:40px 0 36px" aria-label="Разделы работ">
+<sc-for list="{{ menuCats }}" as="c" hint-placeholder-count="5">
+<a href="#works-{{ c.key }}" onClick="{{ c.go }}" class="lift" style="font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;background:#F4F4F2">{{ c.label }} <span style="opacity:.5">{{ c.count }}</span></a>
+</sc-for>
+</nav>
+<div class="g2m" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px) 8px;max-width:1424px;margin:0 auto">
+<sc-for list="{{ featured }}" as="k" hint-placeholder-count="6">
+<a href="{{ k.href }}" onClick="{{ k.go }}" class="rv" style="display:flex;flex-direction:column;gap:12px">
+<span class="t"><img src="{{ k.img }}" alt="{{ k.title }}" loading="lazy"></span>
+<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span style="font-weight:600">{{ k.title }}</span><span style="color:#6E6E6A">{{ k.tag }}</span></span>
+</a>
+</sc-for>
+</div>
+<div class="rv" style="text-align:center;margin-top:48px"><a href="#works-brand" onClick="{{ goAllWorks }}" class="pill" style="font-size:clamp(15px,1.3vw,18px);padding:clamp(16px,1.6vw,22px) clamp(26px,3vw,40px)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>{{ allLabel }}</a></div>
+<div class="g12 rv" style="max-width:1424px;margin:48px auto 0;background:#111;color:#fff;border-radius:6px;padding:clamp(22px,2.6vw,32px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;align-items:end">
+<span style="grid-column:span 7;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#A5A5A0">( NDA )</span><span style="font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-0.035em;line-height:1.1">Многие проекты под NDA — на сайте только открытые работы</span></span>
+<span style="grid-column:span 5;font-size:15px;line-height:1.55;color:#D2D2CD">Условия о неразглашении соблюдаю строго: не показываю закрытые проекты ни на сайте, ни в переписке, ни на встречах. Так же бережно отнесусь и к вашему.</span>
+</div>
+</section>
 
-  <section style="padding:0 clamp(16px,4vw,48px) clamp(64px,8vw,120px)">
-    <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
-      <a href="#practice" style="position:relative;overflow:hidden;text-decoration:none;color:var(--ink);padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:20px;min-height:340px">
-        <span style="position:absolute;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD7B8 0%,#F58A4A 40%,#D2501A 72%,#8E300C 100%);filter:blur(1px);opacity:.95"></span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">01 · с 2025</span>
-        <span style="font-size:clamp(27px,3.36vw,47px);font-weight:500;letter-spacing:-0.04em;line-height:1">Личная практика</span>
-        <span style="max-width:440px;color:var(--mute);position:relative">Стратегический маркетинг и брендинг: стратегии, запуск маркетинга проектов, бренд-платформы, брендбуки, логотипы и сайты.</span>
-        <span style="margin-top:auto;position:relative;align-self:flex-start;padding:12px 18px;border-radius:14px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glassLine);font-size:15px">10 кейсов и 4 сайта ↓</span>
-      </a>
-      <a href="#zhelezno" style="position:relative;overflow:hidden;text-decoration:none;color:var(--ink);padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:20px;min-height:340px">
-        <span style="position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;border:34px solid #F28B4E;box-shadow:inset 10px 10px 18px rgba(255,230,210,.6),inset -10px -12px 20px rgba(150,45,10,.45),0 24px 50px rgba(200,80,20,.25);transform:rotate(-24deg) scaleY(.62)"></span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">02 · 2019–2025</span>
-        <span style="font-size:clamp(27px,3.36vw,47px);font-weight:500;letter-spacing:-0.04em;line-height:1">Девелопер «Железно»</span>
-        <span style="max-width:440px;color:var(--mute);position:relative">Маркетинг девелопера: команда из 40 человек, бренд, лидогенерация и запуск четырёх новых регионов.</span>
-        <span style="margin-top:auto;position:relative;align-self:flex-start;padding:12px 18px;border-radius:14px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glassLine);font-size:15px">Опыт и кейсы ↓</span>
-      </a>
-    </div>
-  </section>
+<section id="about" style="scroll-margin-top:70px;max-width:1376px;margin:0 auto;padding:clamp(72px,10vw,170px) clamp(16px,3vw,32px) 0">
+<div class="rv" style="text-align:center;font-size:12px;color:#6E6E6A">( Обо мне )</div>
+<p class="rv" style="margin:32px auto 0;max-width:1180px;text-align:center;font-size:clamp(26px,4.7vw,68px);line-height:1.12;font-weight:600;letter-spacing:-0.05em">Много лет <span style="display:inline-block;vertical-align:middle;width:2.2em;height:1.5em;border-radius:1.1em 1.1em .15em .15em;overflow:hidden;position:relative;background:#C8341A;margin:0 .08em;transform:translateY(-.08em)"><img src="img/v2/olga-arch.jpg" alt="Ольга Пегушина" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%"></span> принимала работу агентств со стороны заказчика. <span style="color:#8E8E89">Поэтому делаю брендбуки, которыми пользуются.</span></p>
+<div class="g4 rv" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:72px">
+<sc-for list="{{ facts4 }}" as="x" hint-placeholder-count="4">
+<div style="background:#F4F4F2;border-radius:6px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<span style="font-size:12px;color:#6E6E6A">( {{ x.k }} )</span>
+<span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-0.06em;line-height:.9">{{ x.v }}</span><span style="font-size:14px;color:#4A4A46">{{ x.d }}</span></span>
+</div>
+</sc-for>
+</div>
+<div class="g2 rv" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">
+<div style="background:#F4F4F2;border-radius:6px;padding:24px"><div style="font-size:12px;color:#6E6E6A;margin-bottom:12px">( Стратегический маркетинг )</div><div style="font-size:15px;line-height:1.55">Запуск и перезапуск маркетинга, коммерческая и коммуникационная стратегии, медиаплан и бюджет, выход в новый регион.</div></div>
+<div style="background:#F4F4F2;border-radius:6px;padding:24px"><div style="font-size:12px;color:#6E6E6A;margin-bottom:12px">( Брендинг )</div><div style="font-size:15px;line-height:1.55">Бренд-платформа, нейминг, логотип, брендбук, носители и мерч, сайты и лендинги.</div></div>
+</div>
+</section>
 
-  <section id="practice" style="scroll-margin-top:72px;padding:clamp(56px,7vw,104px) clamp(16px,4vw,48px) 0;border-top:1px solid var(--line)">
-    <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,88px)">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 64px;align-items:end">
-        <div style="display:flex;align-items:baseline;gap:clamp(12px,2vw,24px);flex-wrap:wrap">
-          <span style="font-size:clamp(36px,5.6vw,83px);font-weight:300;color:var(--mute2);letter-spacing:-0.05em;line-height:1">01</span>
-          <h2 style="margin:0;font-size:clamp(29px,4vw,58px);font-weight:500;letter-spacing:-0.045em;line-height:1">Личная практика</h2>
-        </div>
-        <p style="margin:0;font-size:clamp(16px,1.6vw,22px);color:var(--mute);max-width:520px;text-wrap:pretty"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--acc);display:block;margin-bottom:8px">С июля 2025</span>Работаю с бизнесом напрямую по двум направлениям: стратегический маркетинг и брендинг.</p>
-      </div>
+<section id="strategies" style="scroll-margin-top:70px;max-width:1376px;margin:0 auto;padding:clamp(72px,10vw,170px) clamp(16px,3vw,32px) 0">
+<div class="rv" style="text-align:center">
+<div style="font-size:12px;color:#6E6E6A">( В найме · девелопер «Железно» · 2019—2025 )</div>
+<h2 style="margin:22px 0 0;font-size:clamp(38px,6.2vw,88px);font-weight:600;letter-spacing:-0.06em;line-height:.92">Одна большая идея<br><span style="color:#8E8E89">на каждый ЖК</span></h2>
+<p style="margin:20px auto 56px;max-width:560px;font-size:14px;line-height:1.55;color:#6E6E6A">Для примера вывела сюда часть больших идей, в которые были упакованы коммуникационные стратегии жилых комплексов. Это лишь часть проектов, которые я вела. Нажмите на карточку — откроется стратегия.</p>
+</div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{ strats }}" as="s" hint-placeholder-count="8">
+<button onClick="{{ s.open }}" class="lift rv" aria-label="Открыть стратегию {{ s.name }}" style="font:inherit;text-align:left;cursor:pointer;border:0;background:{{ s.bg }};color:{{ s.fg }};border-radius:6px;padding:clamp(14px,1.8vw,24px);min-height:clamp(240px,24vw,340px);display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+<span style="display:flex;justify-content:space-between;width:100%;font-size:12px;opacity:.75"><span>( {{ s.n }} )</span><span>{{ s.city }}</span></span>
+<span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-0.045em;line-height:1">{{ s.name }}</span><span style="font-size:clamp(14px,1.4vw,19px);font-weight:500;letter-spacing:-0.02em;line-height:1.2">«{{ s.idea }}»</span></span>
+<span style="display:flex;flex-direction:column;gap:4px;width:100%;border-top:1px solid {{ s.line }};padding-top:12px"><span style="font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-0.06em;line-height:.95">{{ s.big }}</span><span style="font-size:13px;opacity:.8">{{ s.cap }}</span><span style="font-size:13px;font-weight:600;margin-top:8px">Открыть стратегию →</span></span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ openCommercial }}" class="lift rv" style="font:inherit;width:100%;margin-top:8px;text-align:left;cursor:pointer;border:0;background:#111;color:#fff;border-radius:6px;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#A5A5A0">( Коммерческая стратегия )</span><span style="font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-0.035em">Коммерческая стратегия ЖК: продукт, УТП, воронка продаж</span></span>
+<span class="pill" style="background:#F0501E;color:#111;padding:14px 22px;font-size:15px">Открыть →</span>
+</button>
 
-      <div style="position:relative;overflow:hidden;padding:clamp(24px,4vw,56px);border-radius:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px clamp(24px,5vw,72px);align-items:start">
-        <span style="position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFE0C7 0%,#FF9A5C 32%,#E85A1E 64%,#93300B 100%);filter:blur(2px);opacity:.9;pointer-events:none"></span>
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)">Почему с 2025-го</span>
-          <h3 style="margin:0;font-size:clamp(24px,3.36vw,47px);font-weight:500;letter-spacing:-0.045em;line-height:1;text-wrap:balance">Декрет — не пауза, <span style="color:var(--mute2)">а новый формат работы.</span></h3>
-        </div>
-        <div style="position:relative;display:flex;flex-direction:column;gap:18px">
-          <p style="margin:0;font-size:clamp(16px,1.4vw,19px);text-wrap:pretty">В июле 2025 года я ушла в декрет. Планёрки и офис остались на паузе, а 13 лет маркетинга и привычка думать брендами — со мной. Так появилась личная практика: беру проекты напрямую и погружаюсь в каждый так же глубоко, как когда руководила отделом из 40 человек.</p>
-          <p style="margin:0;color:var(--mute);text-wrap:pretty">Проектов беру ровно столько, сколько могу сделать хорошо. Поэтому каждый получает моё полное внимание, а не остаток рабочего дня.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <span style="padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glassLine);font-size:14px">Удалённо, из Кирова</span>
-            <span style="padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glassLine);font-size:14px">Напрямую, без посредников</span>
-            <span style="padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glassLine);font-size:14px">Свой ритм — ваши сроки</span>
-          </div>
-        </div>
-      </div>
+<div class="rv" style="margin-top:110px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:clamp(34px,3.6vw,48px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Награды<br><span style="color:#8E8E89">и громкие проекты</span></h3>
+<p style="margin:0;max-width:380px;font-size:14px;line-height:1.55;color:#6E6E6A">Эти награды мы завоевали вместе с моей командой в «Железно» — участие в отраслевых премиях входило в мои задачи.</p>
+</div>
+<div class="g3 rv" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px">
+<sc-for list="{{ topAwards }}" as="a" hint-placeholder-count="3">
+<div style="background:#111;color:#fff;border-radius:6px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<span style="display:flex;justify-content:space-between;font-size:12px;color:#A5A5A0"><span>( {{ a.org }} )</span><span>{{ a.y }}</span></span>
+<span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(30px,3vw,40px);font-weight:600;letter-spacing:-0.05em;line-height:.95">{{ a.big }}</span><span style="font-size:15px;color:#E6E6E1">{{ a.t }}</span></span>
+</div>
+</sc-for>
+</div>
+<div class="rv" style="border-top:1px solid #C9C9C4;margin-top:8px">
+<sc-for list="{{ moreAwards }}" as="a" hint-placeholder-count="5">
+<div style="display:flex;gap:16px 24px;align-items:baseline;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #C9C9C4">
+<span style="font-size:17px;font-weight:600;flex:1 1 300px">{{ a.t }}</span>
+<span style="font-size:14px;color:#6E6E6A">{{ a.d }}</span>
+</div>
+</sc-for>
+</div>
+<div class="g2 rv" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:40px">
+<sc-for list="{{ events2 }}" as="e" hint-placeholder-count="2">
+<div style="background:#F4F4F2;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;color:#6E6E6A">( {{ e.k }} )</span>
+<span style="font-size:22px;font-weight:600;letter-spacing:-0.03em;line-height:1.15">{{ e.t }}</span>
+<span style="font-size:15px;line-height:1.55;color:#4A4A46">{{ e.d }}</span>
+</div>
+</sc-for>
+</div>
+</section>
 
-      <div id="help" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:24px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">С чем помогаю</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
-          <sc-for list="{{ help }}" as="col" hint-placeholder-count="2">
-            <div style="padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">{{ col.kicker }}</span>
-              <h3 style="margin:0;font-size:clamp(22px,2.52vw,34px);font-weight:500;letter-spacing:-0.035em;line-height:1.05">{{ col.title }}</h3>
-              <p style="margin:0;color:var(--mute)">{{ col.sub }}</p>
-              <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column">
-                <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="6">
-                  <li style="padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute2);padding-top:4px">{{ it.n }}</span><span><b style="font-weight:600">{{ it.b }}</b>{{ it.t }}</span></li>
-                </sc-for>
-              </ul>
-            </div>
-          </sc-for>
-        </div>
-      </div>
+<section id="contact" style="scroll-margin-top:60px;margin-top:clamp(80px,10vw,180px);padding:clamp(56px,9vw,140px) clamp(16px,3vw,32px) clamp(56px,7vw,100px);background:#F0501E">
+<div class="rv" style="text-align:center">
+<div style="font-size:12px">( Контакт )</div>
+<h2 style="margin:22px 0 0;font-size:clamp(46px,10.5vw,150px);font-weight:600;letter-spacing:-0.065em;line-height:.88">Давайте<br>знакомиться</h2>
+<p style="margin:32px auto 0;max-width:560px;font-size:clamp(16px,1.5vw,20px);line-height:1.45;font-weight:500">Буду рада знакомству и сотрудничеству. Расскажите о проекте — или просто напишите, если хочется посоветоваться.</p>
+</div>
+<div class="g12 rv" style="max-width:1100px;margin:56px auto 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px">
+<form onSubmit="{{ sendForm }}" style="grid-column:span 7;background:#fff;border-radius:6px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:18px" aria-label="Короткая заявка">
+<span style="font-size:12px;color:#6E6E6A">( Короткая заявка )</span>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Как вас зовут<input ref="{{ rName }}" type="text" name="name" placeholder="Имя" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Telegram или телефон<input ref="{{ rContact }}" type="text" name="contact" placeholder="@username или +7…" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Коротко о задаче<textarea ref="{{ rTask }}" name="task" rows="3" placeholder="Например: нужен брендбук для жилого комплекса" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111;resize:vertical"></textarea></label>
+<button type="submit" class="pill" style="font:inherit;font-weight:600;align-self:flex-start;font-size:17px;padding:17px 32px;border:0;cursor:pointer"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>Отправить</button>
+<span style="font-size:12px;color:#6E6E6A">Заявка откроется в вашей почте — останется нажать «отправить».</span>
+</form>
+<div style="grid-column:span 5;background:#111;color:#fff;border-radius:6px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#A5A5A0;margin-bottom:10px">( Или напишите напрямую )</span>
+<a href="https://t.me/olyaavi_pos" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:4px;padding:16px 0;border-bottom:1px solid #2E2E2B"><span style="font-size:12px;color:#A5A5A0">Telegram</span><span style="font-size:clamp(20px,2vw,24px);font-weight:600">@olyaavi_pos ↗</span></a>
+<a href="tel:+79536790127" style="display:flex;flex-direction:column;gap:4px;padding:16px 0;border-bottom:1px solid #2E2E2B"><span style="font-size:12px;color:#A5A5A0">Телефон</span><span style="font-size:clamp(20px,2vw,24px);font-weight:600">+7 953 679-01-27</span></a>
+<a href="mailto:pos.720@yandex.ru" style="display:flex;flex-direction:column;gap:4px;padding:16px 0"><span style="font-size:12px;color:#A5A5A0">Почта</span><span style="font-size:clamp(20px,2vw,24px);font-weight:600">pos.720@yandex.ru</span></a>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
 
-      <div id="cases" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:24px">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Кейсы · {{ visibleCount }}</div>
-            <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Оглавление</h3>
-          </div>
-          <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--track);flex-wrap:wrap">
-            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
-              <button onClick="{{ f.onClick }}" style="font:inherit;font-size:15px;border:0;cursor:pointer;padding:9px 14px;border-radius:10px;min-height:40px;background:{{ f.bg }};box-shadow:{{ f.sh }};color:var(--ink)">{{ f.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-        <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px">
-          <sc-for list="{{ cases }}" as="c" hint-placeholder-count="10">
-            <li style="border-top:1px solid var(--line)"><a href="#{{ c.anchor }}" style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;text-decoration:none"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute)">{{ c.num }}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:500;font-size:18px;line-height:1.25">{{ c.name }}</span><span style="font-size:14px;color:var(--mute);line-height:1.35">{{ c.sphere }}</span></span></a></li>
-          </sc-for>
-        </ol>
-        <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px">
-          <sc-for list="{{ stratToc }}" as="t" hint-placeholder-count="2">
-            <li style="border-top:1px solid var(--line)"><a href="#{{ t.anchor }}" style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;text-decoration:none"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc)">{{ t.num }}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:500;font-size:18px;line-height:1.25">{{ t.name }}</span><span style="font-size:14px;color:var(--mute);line-height:1.35">{{ t.sphere }}</span></span></a></li>
-          </sc-for>
-        </ol>
-      </div>
-
-      <div style="display:flex;flex-direction:column">
-        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
-          <article id="{{ c.anchor }}" style="scroll-margin-top:72px;padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px 64px;align-items:start">
-              <div style="display:flex;flex-direction:column;gap:12px">
-                <div style="display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">Кейс {{ c.num }}</span><span style="width:24px;height:1px;background:var(--line)"></span><span>{{ c.sphere }}</span></div>
-                <h3 style="margin:0;font-size:clamp(30px,4.32vw,64px);font-weight:500;letter-spacing:-0.05em;line-height:.95">{{ c.name }}</h3>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:18px">
-                <p style="margin:0;font-size:clamp(16px,1.4vw,19px);text-wrap:pretty">{{ c.lead }}</p>
-                <sc-if value="{{ c.hasNote }}">
-                  <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;border-radius:14px;border:1px dashed var(--acc);font-size:15px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);padding-top:2px">Авторство</span><span>{{ c.note }}</span></div>
-                </sc-if>
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">Что сделано</span>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px">
-                    <sc-for list="{{ c.did }}" as="d" hint-placeholder-count="5"><span style="padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px">{{ d }}</span></sc-for>
-                  </div>
-                </div>
-                <sc-if value="{{ c.hasLink }}">
-                  <a href="{{ c.linkHref }}" target="_blank" rel="noopener" style="align-self:flex-start;font-size:15px;font-weight:500">Сайт: {{ c.linkLabel }} ↗</a>
-                </sc-if>
-                <sc-if value="{{ c.hasDemo }}">
-                  <a href="{{ c.demoHref }}" target="_blank" rel="noopener" style="align-self:flex-start;padding:12px 18px;border-radius:14px;background:var(--acc);color:#fff;text-decoration:none;font-size:15px;font-weight:500">{{ c.demoLabel }} ↗</a>
-                </sc-if>
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px">
-              <sc-for list="{{ c.swatches }}" as="s" hint-placeholder-count="4">
-                <div style="height:72px;border-radius:14px;background:{{ s.hex }};border:1px solid var(--line);padding:10px 12px;display:flex;align-items:flex-end;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ s.fg }}">{{ s.hex }}</div>
-              </sc-for>
-            </div>
-
-            <sc-if value="{{ c.isGallery }}">
-              <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
-                <button onClick="{{ c.cover.open }}" style="padding:0;border:0;background:var(--card);border-radius:clamp(16px,2vw,28px);overflow:hidden;cursor:zoom-in;display:block;width:100%"><img src="{{ c.cover.src }}" alt="{{ c.cover.cap }}" loading="lazy" decoding="async" width="1400" height="788" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></button>
-                <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">01 — {{ c.cover.cap }}</figcaption>
-              </figure>
-              <div data-rail="1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ thumbMin }}),1fr));gap:20px 12px">
-                <sc-for list="{{ c.rest }}" as="im" hint-placeholder-count="6">
-                  <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
-                    <button onClick="{{ im.open }}" style="padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;display:block;width:100%"><img src="{{ im.t }}" alt="{{ im.cap }}" loading="lazy" decoding="async" width="720" height="405" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></button>
-                    <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">{{ im.n }} — {{ im.cap }}</figcaption>
-                  </figure>
-                </sc-for>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ c.isVideo }}">
-              <div style="padding:clamp(12px,2vw,24px);border-radius:clamp(16px,2vw,28px);background:#F5EBD4;border:1px solid var(--line)">
-                <iframe src="mascot/index.html" title="Гори и Ясна — интерактивная 3D-анимация" loading="lazy" style="display:block;width:100%;height:{{ mascotH }};border:0;border-radius:14px;background:#F5EBD4"></iframe>
-              </div>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">Переключайте действия и эмоции, меняйте темп, вращайте сцену мышью или пальцем</span>
-            </sc-if>
-
-            <sc-if value="{{ c.isLogo }}">
-              <div data-logos="1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px 12px">
-                <sc-for list="{{ c.tiles }}" as="im" hint-placeholder-count="6">
-                  <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
-                    <button onClick="{{ im.open }}" style="padding:0;border:1px solid var(--line);background:{{ im.bg }};border-radius:16px;overflow:hidden;cursor:zoom-in;display:block;width:100%"><img src="{{ im.src }}" alt="{{ im.cap }}" loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:4/3;object-fit:contain"></button>
-                    <figcaption style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span style="font-weight:500">{{ im.name }}</span><span style="color:var(--mute);text-align:right">{{ im.sphere }}</span></figcaption>
-                  </figure>
-                </sc-for>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ c.hasExtra }}">
-              <div id="merch" style="scroll-margin-top:90px;margin-top:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:20px">
-                <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">Подблок</span><h4 style="margin:0;font-size:clamp(21px,2.52vw,34px);font-weight:500;letter-spacing:-0.035em">Мерч и носители</h4></div>
-                <div data-rail="1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px 12px;align-items:start">
-                  <figure style="margin:0;display:flex;flex-direction:column;gap:8px;grid-row:span 2">
-                    <video ref="{{ videoRef }}" src="img/jack-merch/promo.mp4" poster="img/jack-merch/promo.jpg" preload="none" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" controls="{{ videoControls }}" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#0B0B0B"></video>
-                    <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">Видео — Анимированный пост «Оформи подписку»: карта Джека</figcaption>
-                  </figure>
-                  <sc-for list="{{ c.extraItems }}" as="im" hint-placeholder-count="6">
-                    <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
-                      <button onClick="{{ im.open }}" style="padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;display:block;width:100%"><img src="{{ im.t }}" alt="{{ im.cap }}" loading="lazy" decoding="async" width="720" height="557" style="display:block;width:100%;height:auto;aspect-ratio:1397/1080;object-fit:cover"></button>
-                      <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">{{ im.n }} — {{ im.cap }}</figcaption>
-                    </figure>
-                  </sc-for>
-                </div>
-              </div>
-            </sc-if>
-          </article>
-        </sc-for>
-      </div>
-
-      <div id="strat-docs" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:24px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 64px;align-items:end">
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Стратегии · 2</div>
-            <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Коммерческая и коммуникационные стратегии</h3>
-          </div>
-          <p style="margin:0;color:var(--mute);font-size:clamp(15px,1.2vw,17px);text-wrap:pretty">Показываю превью и ключевые выводы. Полные документы с цифрами и расчётами пришлю по запросу.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
-          <sc-for list="{{ stratDocs }}" as="s" hint-placeholder-count="2">
-            <article id="{{ s.anchor }}" style="scroll-margin-top:90px;padding:12px 12px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px">
-              <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:block;border-radius:16px;overflow:hidden;background:var(--track);border:1px solid var(--line);text-decoration:none">
-                <div style="display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line)"><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="margin-left:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.host }}</span></div>
-                <img src="{{ s.shot }}" alt="Скриншот: {{ s.name }}" loading="lazy" decoding="async" width="1200" height="750" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top">
-              </a>
-              <div style="display:flex;flex-direction:column;gap:12px;padding:6px 12px 0;flex:1">
-                <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc)">{{ s.kicker }}</span>
-                <span style="font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-0.025em;line-height:1.15">{{ s.name }}</span>
-                <span style="font-size:15px;color:var(--mute);text-wrap:pretty">{{ s.text }}</span>
-                <div style="margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-                  <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--inv);text-decoration:none;font-size:15px;min-height:44px">Смотреть ↗</a>
-                  <a href="#contacts" style="display:flex;align-items:center;padding:12px 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;min-height:44px">Запросить полную версию</a>
-                </div>
-              </div>
-            </article>
-          </sc-for>
-        </div>
-        <sc-for list="{{ stratDocs }}" as="s" hint-placeholder-count="2">
-          <div style="display:flex;flex-direction:column;gap:14px;padding-top:12px">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-              <span style="font-size:clamp(18px,1.6vw,21px);font-weight:500;letter-spacing:-0.02em">Скриншоты: {{ s.kicker }}</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)">листайте → · внутри кадра можно скроллить</span>
-            </div>
-            <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 calc(-1 * clamp(16px,4vw,48px));padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);scroll-padding-left:clamp(16px,4vw,48px);-webkit-overflow-scrolling:touch">
-              <sc-for list="{{ s.pages }}" as="p" hint-placeholder-count="4">
-                <figure style="margin:0;flex:0 0 clamp(250px,30vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px">
-                  <div style="height:clamp(340px,40vw,520px);overflow-y:auto;border-radius:16px;background:var(--track);border:1px solid var(--line);overscroll-behavior:contain">
-                    <img src="{{ p.shot }}" alt="Скриншот: {{ p.label }}" loading="lazy" decoding="async" width="1200" height="2400" style="display:block;width:100%;height:auto">
-                  </div>
-                  <figcaption style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>{{ p.label }}</span><a href="{{ p.href }}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none">открыть ↗</a></figcaption>
-                </figure>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-
-      <div id="sites" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:24px">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">4 живых сайта</div>
-          <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Сайты и лендинги</h3>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
-          <sc-for list="{{ sites }}" as="s" hint-placeholder-count="4">
-            <a href="{{ s.href }}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);padding:12px 12px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px" style-hover="border-color:var(--acc)">
-              <div style="border-radius:16px;overflow:hidden;background:var(--track);border:1px solid var(--line)">
-                <div style="display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line)"><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--mute2)"></span><span style="margin-left:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.host }}</span></div>
-                <img src="{{ s.shot }}" alt="Скриншот сайта {{ s.name }}" loading="lazy" decoding="async" width="1200" height="750" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:12px;padding:6px 12px 0;flex:1">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute)"><span>{{ s.n }}</span><span style="width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px">↗</span></div>
-              <span style="font-size:24px;font-weight:500;letter-spacing:-0.025em">{{ s.name }}</span>
-              <span style="font-size:18px;line-height:1.3;letter-spacing:-0.01em">«{{ s.quote }}»</span>
-              <span style="font-size:15px;color:var(--mute);margin-top:auto;text-wrap:pretty">{{ s.text }}</span>
-              </div>
-            </a>
-          </sc-for>
-        </div>
-      </div>
-
-      <div id="process" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:28px;padding-bottom:clamp(56px,7vw,104px)">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">4 шага</div>
-          <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Как я работаю</h3>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
-          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
-            <div style="display:flex;flex-direction:column;gap:16px">
-              <div style="display:flex;align-items:center;gap:0"><span style="width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none"></span><span style="flex:1;height:1px;background:var(--acc);opacity:.5"></span></div>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute)">{{ s.n }}</span>
-              <span style="font-size:26px;font-weight:500;letter-spacing:-0.03em">{{ s.t }}</span>
-              <span style="color:var(--mute);max-width:300px">{{ s.d }}</span>
-            </div>
-          </sc-for>
-        </div>
-        <p style="margin:0;color:var(--mute);font-size:15px;max-width:640px">Так же веду и стратегические проекты: бриф и исследование, варианты решения, доработка, готовый документ с планом действий.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="zhelezno" style="scroll-margin-top:72px;padding:clamp(56px,7vw,104px) clamp(16px,4vw,48px);border-top:1px solid var(--line);background:var(--bg2)">
-    <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,96px)">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 64px;align-items:end">
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <div style="display:flex;align-items:baseline;gap:clamp(12px,2vw,24px);flex-wrap:wrap">
-            <span style="font-size:clamp(36px,5.6vw,83px);font-weight:300;color:var(--mute2);letter-spacing:-0.05em;line-height:1">02</span>
-            <h2 style="margin:0;font-size:clamp(29px,4vw,58px);font-weight:500;letter-spacing:-0.045em;line-height:1">Девелопер «Железно»</h2>
-          </div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--acc)">2019–2025</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <p style="margin:0;font-size:clamp(16px,1.4vw,19px);text-wrap:pretty">Семь лет в маркетинге девелопера, который за это время вырос из трёх регионов до шести. Подключилась менеджером по цифровому маркетингу, дальше руководила операционным маркетингом, брендингом и PR и в итоге отделом маркетинга. С 2019 по 2025 год: бренд, лидогенерация, PR и запуск новых регионов.</p>
-          <span style="align-self:flex-start;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute)">С июля 2025 года — в декрете</span>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Карьерная лестница</div>
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
-          <sc-for list="{{ ladder }}" as="l" hint-placeholder-count="4">
-            <div style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:14px">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc)">{{ l.y }}</span>
-              <span style="font-size:clamp(17px,1.6vw,21px);font-weight:500;letter-spacing:-0.02em;line-height:1.2">{{ l.role }}</span>
-              <span style="font-size:clamp(13px,1.2vw,15px);color:var(--mute);flex:1">{{ l.d }}</span>
-              <div style="height:{{ l.h }};border-radius:18px 18px 4px 4px;background:repeating-linear-gradient(90deg,var(--acc) 0 2px,transparent 2px 9px);opacity:{{ l.o }};border-top:3px solid var(--acc)"></div>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Зона ответственности</div>
-          <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Что было на мне</h3>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:stretch">
-          <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column">
-            <sc-for list="{{ duties }}" as="d" hint-placeholder-count="4">
-              <div style="display:flex;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--line)">
-                <div style="flex:1 1 auto;max-width:520px;display:flex;flex-direction:column;gap:10px">
-                  <span style="font-size:clamp(41px,5.6vw,80px);font-weight:400;letter-spacing:-0.05em;line-height:.95">{{ d.big }}</span>
-                  <span style="font-weight:500">{{ d.cap }}</span>
-                  <span style="font-size:15px;color:var(--mute);text-wrap:pretty">{{ d.text }}</span>
-                  <span style="align-self:flex-start;padding:6px 12px;border-radius:10px;background:var(--card);font-size:13px;box-shadow:0 6px 20px -10px rgba(0,0,0,.2)">{{ d.tag }}</span>
-                </div>
-                <div style="flex:1 0 40px;display:flex;align-items:center"><span style="flex:1;height:1px;background:var(--acc);opacity:.6"></span><span style="width:9px;height:9px;border-radius:50%;background:var(--acc)"></span></div>
-              </div>
-            </sc-for>
-          </div>
-          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="flex:0 1 380px;min-width:260px;min-height:420px;position:relative;overflow:hidden">
-            <div style="position:absolute;left:0;top:50%;width:720px;height:720px;transform:translateY(-50%);border-radius:50%;border:2px dotted var(--acc);opacity:.45"></div>
-            <div style="position:absolute;left:40px;top:50%;width:640px;height:640px;transform:translateY(-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--acc) 0deg 1.4deg,transparent 1.4deg 4deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%);opacity:.75"></div>
-            <div style="position:absolute;left:100px;top:50%;width:520px;height:520px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 30% 50%,var(--accSoft),transparent 70%);opacity:.8"></div>
-            <div style="position:absolute;left:160px;top:50%;width:360px;height:520px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#FF6A2C 0%,rgba(255,106,44,.55) 40%,transparent 70%);filter:blur(30px)"></div>
-          </div></sc-if>
-        </div>
-      </div>
-
-      <div id="strategies" style="scroll-margin-top:90px;display:flex;flex-direction:column;gap:28px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 64px;align-items:end">
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">7 проектов + бренд · 5 городов</div>
-            <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Коммуникационные стратегии</h3>
-          </div>
-          <p style="margin:0;color:var(--mute);font-size:clamp(15px,1.2vw,17px);text-wrap:pretty">У каждого жилого комплекса одна большая идея, которой подчинено всё: название, визуал, события, офис продаж и посты. Путь каждой стратегии: инсайт → позиция → идея → сообщения → точки контакта → результат.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px">
-          <sc-for list="{{ strategies }}" as="s" hint-placeholder-count="8">
-            <a href="{{ s.url }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2vw,26px);border-radius:24px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:230px;transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(120,50,10,.35)">
-              <img src="{{ s.shot }}" alt="Скриншот стратегии {{ s.name }}" loading="lazy" decoding="async" width="1200" height="750" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;background:var(--track);border:1px solid var(--line)">
-              <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
-                <span style="font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-0.03em;line-height:1.1">{{ s.name }}</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute);white-space:nowrap">{{ s.city }}</span>
-              </div>
-              <span style="font-size:15px;color:var(--acc);font-weight:500">«{{ s.idea }}»</span>
-              <div style="margin-top:auto;display:flex;align-items:baseline;gap:10px;padding-top:14px;border-top:1px solid var(--line)">
-                <span style="font-size:clamp(28px,2.6vw,36px);font-weight:400;letter-spacing:-0.04em;line-height:1">{{ s.big }}</span>
-                <span style="font-size:13px;color:var(--mute);line-height:1.3;text-wrap:pretty">{{ s.cap }}</span>
-              </div>
-            </a>
-          </sc-for>
-        </div>
-        <a href="https://olga-pegushina-strategies.vercel.app" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;background:var(--ink);color:var(--inv);text-decoration:none;font-size:15px;min-height:44px">Все стратегии целиком ↗</a>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Награды компании</div>
-            <h3 style="margin:0;font-size:clamp(24px,3.02vw,40px);font-weight:500;letter-spacing:-0.04em;line-height:1">Награды и громкие проекты</h3>
-          </div>
-          <span style="font-size:14px;color:var(--mute)">Участие в отраслевых премиях входило в мои задачи</span>
-        </div>
-        <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:40px">
-          <sc-for list="{{ awards }}" as="a" hint-placeholder-count="8">
-            <li style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute2);padding-top:3px">{{ a.n }}</span><span><b style="font-weight:600;display:block">{{ a.t }}</b><span style="color:var(--mute);font-size:15px">{{ a.d }}</span></span></li>
-          </sc-for>
-        </ol>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
-          <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
-            <div style="padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">{{ e.k }}</span>
-              <span style="font-size:22px;font-weight:500;letter-spacing:-0.02em;line-height:1.2">{{ e.t }}</span>
-              <span style="font-size:15px;color:var(--mute);text-wrap:pretty">{{ e.d }}</span>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-
-      <div style="padding:clamp(24px,4vw,48px);border-radius:28px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;align-items:center">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Рекомендации</div>
-        <p style="margin:0;font-size:clamp(18px,1.8vw,23px);letter-spacing:-0.02em;line-height:1.3">Рекомендации по моей работе в девелопменте может дать <b style="font-weight:600">Дмитрий Липовой</b>, директор по продвижению девелопера SMINEX. <span style="color:var(--mute)">Контакт передам по запросу.</span></p>
-      </div>
-    </div>
-  </section>
+<!-- ======== РАЗДЕЛ РАБОТ ======== -->
+<sc-if value="{{ isWorks }}" hint-placeholder-val="{{ false }}">
+<main class="view" id="works-{{ wk.key }}" style="padding:clamp(32px,5vw,72px) clamp(12px,2.4vw,32px) 0;max-width:1424px;margin:0 auto">
+<div style="font-size:13px;color:#6E6E6A"><a href="#portfolio" onClick="{{ nav.portfolio }}" class="nl">Главная</a> / Работы / {{ wk.label }}</div>
+<div class="ttl" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:24px">
+<h1 style="margin:0;font-size:clamp(48px,9vw,128px);font-weight:600;letter-spacing:-0.065em;line-height:.88">{{ wk.label }}<sup style="font-size:.22em;font-weight:500;color:#6E6E6A;margin-left:10px;vertical-align:top">({{ wk.count }})</sup></h1>
+<p style="margin:0;max-width:400px;font-size:16px;line-height:1.55;color:#4A4A46">{{ wk.desc }}</p>
+</div>
+<nav style="display:flex;gap:6px;flex-wrap:wrap;margin:36px 0 32px" aria-label="Разделы работ">
+<sc-for list="{{ menuCats }}" as="c" hint-placeholder-count="5">
+<a href="#works-{{ c.key }}" onClick="{{ c.go }}" aria-current="{{ c.cur }}" style="font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};transition:background .3s">{{ c.label }} <span style="opacity:.5">{{ c.count }}</span></a>
+</sc-for>
+</nav>
+<div class="g2m" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px) 8px">
+<sc-for list="{{ wItems }}" as="k" hint-placeholder-count="6">
+<a href="{{ k.href }}" target="{{ k.target }}" rel="noopener" onClick="{{ k.go }}" class="rv" style="display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ k.isImg }}" hint-placeholder-val="{{ true }}"><span class="t" style="background:{{ k.bg }}"><img src="{{ k.img }}" alt="{{ k.title }}" loading="lazy" style="object-fit:{{ k.fit }}"></span></sc-if>
+<sc-if value="{{ k.isVid }}" hint-placeholder-val="{{ false }}"><span class="t" style="background:#EEE9DF"><video src="{{ k.vid }}" poster="{{ k.img }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{ k.title }}"></video></span></sc-if>
+<span class="ttl" style="display:flex;justify-content:space-between;gap:6px 16px;font-size:15px;padding:0 4px"><span style="font-weight:600">{{ k.title }}</span><span style="color:#6E6E6A">{{ k.tag }}</span></span>
+</a>
+</sc-for>
+</div>
+<div style="margin-top:48px;background:#111;color:#fff;border-radius:6px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<span style="font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-0.03em">Многие проекты под NDA — здесь только открытые работы</span>
+<a href="#contact" onClick="{{ nav.contact }}" class="pill" style="background:#F0501E;color:#111;font-size:15px;padding:14px 24px">Давайте знакомиться →</a>
+</div>
 </main>
 </sc-if>
 
+<!-- ======== КЕЙС ======== -->
+<sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+<article class="view" id="case-{{ cs.id }}" style="padding:clamp(32px,5vw,64px) clamp(12px,2.4vw,32px) 0;max-width:1424px;margin:0 auto">
+<div style="font-size:13px;color:#6E6E6A"><a href="#portfolio" onClick="{{ nav.portfolio }}" class="nl">Главная</a> / <a href="#works-{{ cs.catKey }}" onClick="{{ cs.goCat }}" class="nl">{{ cs.catLabel }}</a> / {{ cs.name }}</div>
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 32px;margin-top:28px;align-items:end">
+<div style="grid-column:span 6">
+<div style="font-size:12px;color:#6E6E6A">( Кейс {{ cs.num }} · {{ cs.sphere }} )</div>
+<h1 style="margin:14px 0 0;font-size:clamp(54px,11vw,170px);font-weight:600;letter-spacing:-0.07em;line-height:.86">{{ cs.name }}</h1>
+</div>
+<div style="grid-column:span 6;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.55;font-weight:500">{{ cs.lead }}</p>
+<sc-if value="{{ cs.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#6E6E6A">{{ cs.note }}</p></sc-if>
+<span style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{ cs.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ cs.linkHref }}" target="_blank" rel="noopener" class="pill" style="font-size:15px;padding:13px 22px">Открыть {{ cs.linkLabel }} ↗</a></sc-if>
+<sc-if value="{{ cs.hasDemo }}" hint-placeholder-val="{{ false }}"><a href="{{ cs.demoHref }}" target="_blank" rel="noopener" class="pill" style="font-size:15px;padding:13px 22px">{{ cs.demoLabel }} ↗</a></sc-if>
+</span>
+</div>
+</div>
+<sc-if value="{{ cs.hasCover }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ cs.cover.open }}" aria-label="Открыть: {{ cs.cover.cap }}" style="display:block;width:100%;margin-top:40px;padding:0;border:0;cursor:zoom-in;background:none"><span class="t"><img src="{{ cs.cover.src }}" alt="{{ cs.name }} — {{ cs.cover.cap }}"></span></button>
+</sc-if>
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:8px">
+<div style="grid-column:span 5;background:#fff;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:12px;color:#6E6E6A">( Что сделано )</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ cs.did }}" as="d" hint-placeholder-count="6"><span style="background:#F4F4F2;border-radius:999px;padding:8px 14px;font-size:14px">{{ d }}</span></sc-for></span>
+</div>
+<div style="grid-column:span 7;display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px">
+<sc-for list="{{ cs.colors }}" as="c" hint-placeholder-count="5"><div style="background:{{ c.hex }};color:{{ c.fg }};border-radius:6px;padding:16px;min-height:130px;display:flex;align-items:flex-end;border:1px solid rgba(0,0,0,.06);font-family:'JetBrains Mono',monospace;font-size:13px">{{ c.hex }}</div></sc-for>
+</div>
+</div>
+<sc-if value="{{ cs.isVideo }}" hint-placeholder-val="{{ false }}">
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8px;margin-top:40px">
+<sc-for list="{{ cs.videos }}" as="v" hint-placeholder-count="4"><figure class="rv" style="margin:0;display:flex;flex-direction:column;gap:10px"><span class="t" style="background:#EEE9DF"><video src="{{ v.src }}" poster="{{ v.poster }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{ v.cap }}"></video></span><figcaption style="font-size:14px;color:#4A4A46"><b style="color:#111">{{ v.n }}</b> — {{ v.cap }}</figcaption></figure></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ cs.isLogo }}" hint-placeholder-val="{{ false }}">
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px;margin-top:40px">
+<sc-for list="{{ cs.tiles }}" as="l" hint-placeholder-count="6"><button onClick="{{ l.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:10px"><span class="t" style="background:{{ l.bg }}"><img src="{{ l.src }}" alt="{{ l.name }}" loading="lazy"></span><span style="font-size:14px"><b>{{ l.name }}</b> <span style="color:#6E6E6A">— {{ l.sphere }}</span></span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ cs.isGallery }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin:clamp(56px,7vw,96px) 0 28px;font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Брендбук <span style="color:#8E8E89">— {{ cs.count }} разворотов</span></h2>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8px">
+<sc-for list="{{ cs.rest }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:12px"><span class="t"><img src="{{ g.t }}" alt="{{ g.cap }}" loading="lazy"></span><span style="font-size:14px;color:#4A4A46"><b style="color:#111">{{ g.n }}</b> — {{ g.cap }}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ cs.hasExtra }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:clamp(56px,7vw,96px) 0 28px;font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Мерч и носители</h2>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px">
+<sc-for list="{{ cs.extra }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:10px"><span class="t" style="aspect-ratio:1397 / 1080"><img src="{{ g.t }}" alt="{{ g.cap }}" loading="lazy"></span><span style="font-size:14px;color:#4A4A46">{{ g.cap }}</span></button></sc-for>
+</div>
+</sc-if>
+<nav class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:80px" aria-label="Навигация по кейсам">
+<a href="#works-{{ cs.catKey }}" onClick="{{ cs.goCat }}" class="lift" style="background:#F4F4F2;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#6E6E6A">( Назад )</span><span style="font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-0.04em">← {{ cs.catLabel }}</span></a>
+<a href="#case-{{ cs.nextId }}" onClick="{{ cs.goNext }}" class="lift" style="background:#111;color:#fff;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:8px;text-align:right"><span style="font-size:12px;color:#A5A5A0">( Следующий кейс )</span><span style="font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-0.04em">{{ cs.nextName }} →</span></a>
+</nav>
+<div style="margin-top:8px;background:#F0501E;border-radius:6px;padding:clamp(24px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<span style="font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-0.05em;line-height:1">Нужен похожий проект?</span>
+<a href="#contact" onClick="{{ nav.contact }}" class="pill" style="font-size:17px;padding:18px 32px"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>Давайте знакомиться</a>
+</div>
+</article>
+</sc-if>
+
+<!-- ======== РЕЗЮМЕ ======== -->
 <sc-if value="{{ isResume }}" hint-placeholder-val="{{ false }}">
 <main id="resume" style="padding:clamp(32px,5vw,72px) clamp(16px,4vw,48px)">
   <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)">
@@ -558,43 +420,70 @@ a:hover{color:var(--acc)}
 </main>
 </sc-if>
 
-<section id="contacts" style="scroll-margin-top:60px;position:relative;overflow:hidden;padding:clamp(64px,9vw,140px) clamp(16px,4vw,48px);border-top:1px solid var(--line)">
-  <div style="position:absolute;inset:0;pointer-events:none">{{ contactBlobs }}</div>
-  <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(24px,5vw,64px);border-radius:clamp(24px,3vw,40px);background:var(--glass);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid var(--glassLine);box-shadow:0 40px 100px -40px rgba(140,50,10,.35);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 64px;align-items:end">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Контакты</span>
-      <h2 style="margin:0;font-size:clamp(30px,4.48vw,67px);font-weight:500;letter-spacing:-0.05em;line-height:.98">Расскажите, что за проект.</h2>
-      <p style="margin:0;color:var(--mute);max-width:460px;font-size:18px">Разберусь в задаче, предложу решение и сделаю так, чтобы бренд не просто радовал глаз, а продавал. Красиво — это минимум, работающе — цель.</p>
-    </div>
-    <div style="display:flex;flex-direction:column">
-      <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap">
-          <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">{{ c.k }}</span><a href="{{ c.href }}" target="{{ c.target }}" rel="noopener" style="font-size:clamp(18px,1.8vw,23px);font-weight:500;letter-spacing:-0.02em;text-decoration:none;overflow-wrap:anywhere">{{ c.v }}</a></div>
-          <button onClick="{{ c.copy }}" style="font:inherit;font-size:14px;cursor:pointer;padding:10px 16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-  <div style="position:relative;max-width:1320px;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)"><span>© Ольга Пегушина</span><span>Все логотипы на сайте разработаны мной, кроме «Гори Ясно»</span></div>
-</section>
+<!-- ======== ПОДВАЛ ======== -->
+<footer style="background:#111;color:#fff;margin-top:{{ footTop }};padding:clamp(48px,6vw,88px) clamp(16px,3vw,32px) 28px">
+<div class="g12" style="max-width:1376px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 32px">
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:clamp(36px,4.4vw,64px);font-weight:600;letter-spacing:-0.06em;line-height:.9">Ольга<br>Пегушина ®</span>
+<span style="font-size:15px;line-height:1.55;color:#A5A5A0;max-width:360px">Бренд-стратег, маркетолог и дизайнер. Бренды со смыслом, в которые влюбляются с первого взгляда.</span>
+<a href="#contact" onClick="{{ nav.contact }}" class="pill" style="align-self:flex-start;background:#F0501E;color:#111;font-size:15px;padding:14px 22px">Обсудить проект →</a>
+</div>
+<nav style="grid-column:span 3;display:flex;flex-direction:column;gap:10px;font-size:15px" aria-label="Работы">
+<span style="font-size:12px;color:#A5A5A0;margin-bottom:6px">( Работы )</span>
+<sc-for list="{{ menuCats }}" as="c" hint-placeholder-count="5"><a href="#works-{{ c.key }}" onClick="{{ c.go }}" class="nl" style="align-self:flex-start;padding:2px 0">{{ c.label }} <span style="color:#6E6E6A">{{ c.count }}</span></a></sc-for>
+</nav>
+<nav style="grid-column:span 2;display:flex;flex-direction:column;gap:10px;font-size:15px" aria-label="Разделы">
+<span style="font-size:12px;color:#A5A5A0;margin-bottom:6px">( Разделы )</span>
+<a href="#about" onClick="{{ nav.about }}" class="nl" style="align-self:flex-start;padding:2px 0">Обо мне</a>
+<a href="#strategies" onClick="{{ nav.strategies }}" class="nl" style="align-self:flex-start;padding:2px 0">Стратегии ЖК</a>
+<a href="#resume" onClick="{{ goResume }}" class="nl" style="align-self:flex-start;padding:2px 0">Резюме</a>
+<a href="#contact" onClick="{{ nav.contact }}" class="nl" style="align-self:flex-start;padding:2px 0">Контакт</a>
+</nav>
+<div style="grid-column:span 2;display:flex;flex-direction:column;gap:10px;font-size:15px">
+<span style="font-size:12px;color:#A5A5A0;margin-bottom:6px">( Связь )</span>
+<a href="https://t.me/olyaavi_pos" target="_blank" rel="noopener" class="nl" style="align-self:flex-start;padding:2px 0">Telegram ↗</a>
+<a href="tel:+79536790127" class="nl" style="align-self:flex-start;padding:2px 0">+7 953 679-01-27</a>
+<a href="mailto:pos.720@yandex.ru" class="nl" style="align-self:flex-start;padding:2px 0">pos.720@yandex.ru</a>
+</div>
+</div>
+<div style="max-width:1376px;margin:56px auto 0;padding-top:20px;border-top:1px solid #2E2E2B;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#8E8E89">
+<span>© Ольга Пегушина ®, 2026</span>
+<span>Все логотипы на сайте разработаны мной, кроме «Гори Ясно»</span>
+<button onClick="{{ toTop }}" style="font:inherit;font-size:12px;color:#fff;background:none;border:0;cursor:pointer;padding:0">Наверх ↑</button>
+</div>
+</footer>
 
+<!-- ======== ОКНО СТРАТЕГИИ ======== -->
+<sc-if value="{{ stratOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeStrat }}" style="position:fixed;inset:0;z-index:120;background:rgba(12,10,9,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:clamp(0px,3vw,40px);animation:fadeIn .3s ease both">
+<div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ sm.name }}" style="width:min(1200px,100%);height:min(900px,100%);background:#fff;border-radius:clamp(0px,1vw,14px);overflow:hidden;display:flex;flex-direction:column;animation:fadeUp .4s cubic-bezier(.2,.7,.2,1) both">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E2E2DE">
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:#6E6E6A">( {{ sm.kicker }} )</span><span style="font-size:18px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sm.name }}</span></span>
+<span style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+<a href="{{ sm.url }}" target="_blank" rel="noopener" class="pill" style="font-size:14px;padding:11px 18px">Открыть целиком ↗</a>
+<button onClick="{{ closeStrat }}" aria-label="Закрыть" style="width:44px;height:44px;border-radius:50%;border:1px solid #D2D2CD;background:#fff;cursor:pointer;font-size:20px">×</button>
+</span>
+</div>
+<iframe src="{{ sm.url }}" title="{{ sm.name }}" style="flex:1;border:0;width:100%;background:#F4F4F2"></iframe>
+</div>
+</div>
+</sc-if>
+
+<!-- ======== ЛАЙТБОКС ======== -->
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
-  <div onClick="{{ lbClose }}" onTouchStart="{{ touchStart }}" onTouchEnd="{{ touchEnd }}" style="position:fixed;inset:0;z-index:100;background:rgba(12,10,9,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;color:#F2EEE9">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px clamp(12px,3vw,28px);font-family:'JetBrains Mono',monospace;font-size:14px">
-      <span>{{ lb.counter }}</span>
-      <button onClick="{{ lbClose }}" aria-label="Закрыть" style="font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:20px">×</button>
-    </div>
-    <div style="position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,2vw,24px)">
-      <button onClick="{{ lbPrev }}" aria-label="Назад" style="position:absolute;left:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,16,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;font-size:20px">←</button>
-      <img onClick="{{ stop }}" src="{{ lb.src }}" alt="{{ lb.cap }}" style="max-width:min(100%,1600px);max-height:calc(100dvh - 150px);min-width:0;object-fit:contain;border-radius:12px;display:block">
-      <button onClick="{{ lbNext }}" aria-label="Вперёд" style="position:absolute;right:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,16,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;font-size:20px">→</button>
-    </div>
-    <div style="padding:16px clamp(12px,3vw,28px) calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:15px;text-wrap:balance"><span style="color:#A79F97">{{ lb.group }} · </span>{{ lb.cap }}</div>
-  </div>
+<div onClick="{{ lbClose }}" onTouchStart="{{ touchStart }}" onTouchEnd="{{ touchEnd }}" style="position:fixed;inset:0;z-index:110;background:rgba(12,10,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;color:#F2EEE9;animation:fadeIn .3s ease both">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px clamp(12px,3vw,28px);font-family:'JetBrains Mono',monospace;font-size:14px"><span>{{ lb.counter }}</span><button onClick="{{ lbClose }}" aria-label="Закрыть" style="font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:20px">×</button></div>
+<div style="position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,2vw,24px)">
+<button onClick="{{ lbPrev }}" aria-label="Назад" style="position:absolute;left:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,16,14,.55);color:#fff;cursor:pointer;font-size:20px">←</button>
+<img onClick="{{ stop }}" src="{{ lb.src }}" alt="{{ lb.cap }}" style="max-width:min(100%,1600px);max-height:calc(100dvh - 150px);min-width:0;object-fit:contain;border-radius:12px;display:block">
+<button onClick="{{ lbNext }}" aria-label="Вперёд" style="position:absolute;right:clamp(8px,2vw,24px);top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,16,14,.55);color:#fff;cursor:pointer;font-size:20px">→</button>
+</div>
+<div style="padding:16px clamp(12px,3vw,28px) calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:15px"><span style="color:#A79F97">{{ lb.group }} · </span>{{ lb.cap }}</div>
+</div>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Системная&quot;,&quot;Светлая&quot;,&quot;Тёмная&quot;],&quot;default&quot;:&quot;Системная&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showBlobs&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;galleryDensity&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Плотная&quot;,&quot;Средняя&quot;,&quot;Крупная&quot;],&quot;default&quot;:&quot;Средняя&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props='{}'>
 const pad = n => String(n).padStart(2, '0');
 const CASES = [
   {id:'kalka',dir:'kalka',f:['bb'],name:'Калька',sphere:'Архитектурное бюро',
@@ -673,25 +562,11 @@ const CASES = [
    did:['логотипы','нейминг','мини-гайды'],colors:['#C0E03D','#0B0B0B','#000A1E','#F82104'],
    logos:[['Калька','архитектурное бюро','#ECEAE5'],['Ольха','мебельная мастерская','#24150E'],['Культура девелопмента','консалтинг для девелоперов','#C0E03D'],['Калькулятор девелопера','цифровой сервис','#FFFFFF'],['Джек Танкер','маркет напитков','#0E0D0C'],['Природа проектирования','проектная компания','#FFFFFF'],['М и М','архитектурное бюро','#F7F6F5'],['Аура','декор для дома','#B0D1C8'],['Kind Stories','видеопродакшен','#050507'],['Свобода Слова','онлайн-обучение живой речи','#FFFFFF'],['Рисуйте','изостудия для детей','#F82104'],['Ладоушки','массаж ручной работы','#66899F'],['Форма','декор для дома','#E8E4D8'],['Красим','покраска стен','#EEE9E3'],['Простор','загородный посёлок','#141B2D']]}
 ];
-const FILTERS = [['all','Все'],['bb','Брендбуки'],['web','Сайты'],['merch','Мерч'],['app','Приложения'],['logo','Логотипы'],['mascot','Маскоты'],['com','Коммерческая стратегия'],['cmm','Коммуникационные стратегии']];
-const HELP = [
-  {kicker:'Стратегический маркетинг',title:'Запускаю и перезапускаю маркетинг',sub:'Опыт руководителя отдела маркетинга девелопера: от анализа рынка до плана, бюджета и команды.',
-   items:[['Запуск маркетинга проекта',' с нуля: исследование, позиционирование, стратегия запуска, план продвижения'],['Перезапуск маркетинга',', когда текущий перестал работать: аудит, новые цели, каналы и приоритеты'],['Коммерческая стратегия',': продукт, УТП, отстройка от конкурентов, воронка продаж'],['Коммуникационная стратегия',': что, кому и где говорить, медиастратегия'],['Маркетинговая стратегия',' на год и квартал, медиаплан и бюджет'],['Выход в новый регион',': анализ спроса, адаптация бренда, быстрый старт маркетинга']]},
-  {kicker:'Брендинг',title:'Создаю бренд от смысла до носителей',sub:'Сначала разбираемся, кому вы продаёте и чем отличаетесь, потом рисуем.',
-   items:[['Коммуникационная стратегия',': большая идея, сообщения, точки контакта'],['Бренд-платформа',': миссия, ценности, позиционирование, tone of voice'],['Нейминг',' компании, продукта или проекта'],['Логотип и фирменный стиль',''],['Брендбуки и логобуки',' с правилами применения'],['Лендинги и сайты',', дизайн-системы'],['Мерч и носители',': от вывески до упаковки']]}
-];
 const SITES = [
   {name:'cultdev.pro',quote:'Проверьте потенциал участка до покупки и проектирования',text:'Консалтинг для девелоперов. Лендинг, в котором вся логика продукта помещается на один экран, и живой интерфейс «Калькулятора девелопера».',href:'https://www.cultdev.pro/'},
   {name:'zokbpla.pro',quote:'Защитные ограждающие конструкции от БПЛА',text:'Инженерная услуга для промышленных и энергетических объектов. Сайт раскладывает нормативку по СП 542 так, чтобы собственник объекта понял, какой уровень защиты ему нужен и с чего начать.',href:'https://zokbpla.pro/'},
   {name:'Домашний Родник',quote:'Питьевая вода. В доме всегда. По подписке.',text:'Отдельный кран чистой воды в каждой квартире. Сайт для застройщиков: вода как аргумент в каждой сделке и доход для девелопера.',href:'https://domashniy-rodnik-site.vercel.app/'},
   {name:'ЖБИ Партнёр',quote:'Поставка ЖБИ в нужную точку в срок',text:'Поставщик железобетонных изделий: собирает всю спецификацию у 30 заводов-партнёров в одну поставку. Киров, Коми, Татарстан, Марий Эл.',href:'https://zhbi-partner.vercel.app/'}
-];
-const STEPS = [['Бриф','Разбираемся, кому вы продаёте и чем отличаетесь.'],['Две концепции','Показываю два разных направления, вы выбираете.'],['Доработка','Правки в рамках выбранной концепции без ограничений.'],['Исходники','Все файлы и понятные правила, чтобы стиль не развалился у подрядчика.']];
-const LADDER = [
-  {y:'2019–2021',role:'Менеджер по цифровому маркетингу',d:'Весь поток лидогенерации: Киров, Ижевск, Ульяновск',h:'clamp(36px,6vw,70px)',o:.45},
-  {y:'2022–2023',role:'Руководитель операционного маркетинга',d:'7 человек в команде и 10+ подрядчиков, PR-поддержка всех регионов',h:'clamp(60px,11vw,130px)',o:.6},
-  {y:'2023–2024',role:'Руководитель отдела брендинга и PR',d:'PR-стратегия, tone of voice, SMM, репутация, нейминг и брендинг новых проектов',h:'clamp(84px,16vw,190px)',o:.8},
-  {y:'2024–2025',role:'Руководитель отдела маркетинга',d:'40 человек в двух отделах, единая стратегия на федеральном и региональном уровне',h:'clamp(108px,21vw,250px)',o:1}
 ];
 const SU = 'https://olga-pegushina-strategies.vercel.app/';
 const SHOT = u => `https://s.wordpress.com/mshots/v1/${encodeURIComponent(u)}?w=1200&h=750`;
@@ -714,12 +589,6 @@ const STRATEGIES = [
   {name:'Город новаторов',city:'Ульяновск',idea:'ОГО-ГО-город',big:'21',cap:'квартира в месяц — лидер Засвияжья',url:SU+'gorod-novatorov.html'},
   {name:'Миры',city:'Ижевск',idea:'Выбирай свой мир',big:'×3',cap:'темп продаж быстрее бизнес-конкурентов',url:SU+'miry.html'},
   {name:'Железно · бренд',city:'5 регионов',idea:'Девелопмент со смыслом',big:'2024–25',cap:'ребрендинг девелопера',url:SU+'zhelezno.html'}
-];
-const DUTIES = [
-  {tag:'Регионы',big:'4',cap:'новых региона запустила с командой',text:'Маркетинг выхода застройщика на новую территорию: анализ спроса и конкурентов, адаптация бренда и продукта под регион, стратегия входа, запуск продаж и коммуникаций на новой территории.'},
-  {tag:'Лидогенерация',big:'100%',cap:'заявок компании — моя зона с 2019 года',text:'В 2019 году отвечала за весь поток обращений в трёх регионах, дальше за план заявок, каналы, веб-аналитику и CRM-коммуникации во всех регионах.'},
-  {tag:'Бренд',big:'20+',cap:'брендов под зонтиком «Железно»',text:'Бренд «Железно» и бренды проектов: позиционирование «девелопмент со смыслом», платформа, tone of voice, репутация, нейминг и упаковка новых ЖК, офисы продаж и стройплощадки.'},
-  {tag:'Команда',big:'40',cap:'человек в команде, два отдела',text:'Руководила маркетингом как системой: бренд, PR, контент, digital, операционный маркетинг и маркетинг проектов. Два отдела, подрядчики и бюджет.'}
 ];
 const AWARDS = [['Девелопер года','Federal Urban Awards, 2024'],['Топ-4 застройщиков России','по потребительским качествам жилья, ЕРЗ, 2025'],['7 наград ТОП ЖК–2025','главный градостроительный конкурс ЕРЗ'],['Лучшая жилая новостройка России','«Булычёв», ТОП ЖК–2024'],['Лучший проект премиум-класса России','«Булычёв», Urban Awards, 2023'],['Серебро WOW Awards','«Ребрендинг компании», 2025'],['Серебро WOW Awards','«Бренд проекта: стандарт/комфорт», ЖК «Икигай», 2025'],['Работа в конкурсе WOW Awards','закрытая презентация дома «Булычёв», 2023']];
 const EVENTS = [
@@ -753,141 +622,159 @@ const JOBS = [
    ]}
 ];
 const SKILLS = 'маркетинговая стратегия — бренд-платформа — позиционирование — tone of voice — коммуникационная стратегия — медиастратегия — продукт и УТП — исследования и CJM — лидогенерация — performance-маркетинг — веб-аналитика — PR и SERM — события и туры — выход в новые регионы — управление командой — бюджет и подрядчики — нейминг — брендинг — брендбуки — сайты и лендинги'.split(' — ');
-const CONTACTS = [['Telegram','@olyaavi_pos','https://t.me/olyaavi_pos','_blank'],['Почта','pos.720@yandex.ru','mailto:pos.720@yandex.ru','_self'],['Телефон','+7 953 679-01-27','tel:+79536790127','_self']];
 
-function lum(hex){const h=hex.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b;}
+function lum(hex){const h=hex.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);return 0.2126*r+0.7152*g+0.0722*b;}
+const V = 'img/v2/';
+const CATS = [
+  { key: 'brand', label: 'Брендбуки', desc: 'Бренд-платформа, стиль и носители. Каждый брендбук — от смысла до вывески.', thumb: 'img/v2/hero-noty.jpg' },
+  { key: 'logo', label: 'Логотипы', desc: 'Знаки для бизнеса из разных сфер: от архитектурных бюро и жилых комплексов до маркета напитков и видеопродакшена.', thumb: 'img/v2/logo-01.jpg' },
+  { key: 'web', label: 'Сайты и лендинги', desc: 'Структура, тексты и дизайн сайтов, которые объясняют продукт и приводят заявки. Нажмите — откроется сайт.', thumb: 'img/v2/jack-site.jpg' },
+  { key: 'app', label: 'Приложения', desc: 'Интерфейсы мобильных приложений.', thumb: 'img/v2/slog.jpg' },
+  { key: 'merch', label: 'Мерч и 3D', desc: 'Мерч на людях и 3D-маскоты в движении.', thumb: 'img/v2/mascot3d-poster.jpg' }
+];
+const BRAND = [['kalka','hero-kalka','Брендбук · архитектурное бюро'],['noty','hero-noty','Брендбук · музыкальная студия'],['galereya','hero-galereya','Брендбук · галерея современного искусства'],['prostor','hero-prostor','Брендбук · посёлок у реки и леса'],['siluet','hero-siluet','Брендбук · премиальный жилой дом'],['jack','jack-cover','Брендбук · маркет напитков'],['letopis','hero-letopis','Брендбук · квартал с историей'],['olha','hero-olha','Брендбук · мебельная мастерская'],['kultura','kultura-merch','Брендбук · консалтинг для девелоперов'],['gori','gori-cover','Брендбук · лагерь для взрослых'],['aura','hero-aura','Брендбук · декор для дома'],['kind','hero-kind','Брендбук · видеопродакшен']];
+const LOGOS = [['Калька','архитектурное бюро','logo-01'],['Ноты','музыкальная студия','logo-noty'],['Силуэт','премиальный жилой дом','logo-siluet'],['Простор','загородный посёлок','logo-15'],['Галерея','галерея современного искусства','logo-galereya'],['Летопись','квартал с историей','logo-letopis'],['Ольха','мебельная мастерская','logo-02'],['Гори Ясно','лагерь для взрослых · логотип не мой','logo-gori'],['Аура','декор для дома','logo-08'],['Kind Stories','видеопродакшен','logo-09'],['Джек Танкер','маркет напитков','logo-05'],['М и М','архитектурное бюро','logo-07'],['Природа проектирования','проектная компания','logo-06'],['Ладоушки','массаж ручной работы','logo-12'],['Калькулятор девелопера','цифровой сервис','logo-04'],['Культура девелопмента','консалтинг для девелоперов','logo-03'],['Свобода Слова','онлайн-обучение живой речи','logo-10']];
+const APPS = [['slog','slog','Мобильное приложение'],['ksm','ksm','Мобильное приложение для девелопера']];
+const MERCH = [['jack','merch-people','Джек Танкер · мерч','Мерч на команде и гостях'],['mascot','VIDEO','Гори и Ясна','3D-маскоты «Гори Ясно» в движении'],['jack','merch-store','Джек Танкер · магазин','Носители в интерьере маркета'],['jack','merch-kassa','Джек Танкер · бочка-касса','Оформление кассы']];
+const STRAT_COLORS = [['#C9F24B','#111'],['#1E1F21','#fff'],['#F0501E','#111'],['#2F4A3A','#fff'],['#BFD9F2','#111'],['#FFD84D','#111'],['#D9CCF2','#111'],['#E8E2D6','#111']];
+const CAT_OF = id => { const c = CASES.find(x => x.id === id); if (!c) return 'brand'; if (id === 'mascot') return 'merch'; if (c.f.includes('bb')) return 'brand'; if (c.f.includes('web')) return 'web'; if (c.f.includes('app')) return 'app'; if (c.f.includes('logo')) return 'logo'; return 'brand'; };
 
 class Component extends DCLogic {
-  state = { tab: 'portfolio', filter: 'all', lb: null, copied: null, vw: typeof window !== 'undefined' ? window.innerWidth : 1280 };
-  videoRef = React.createRef();
-  mascotRef = React.createRef();
+  state = { view: 'home', cat: 'brand', caseId: null, menu: false, lb: null, strat: null };
+  rName = React.createRef(); rContact = React.createRef(); rTask = React.createRef();
   reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   componentDidMount() {
-    if (location.hash === '#resume') this.setState({ tab: 'resume' });
-    this.onKey = e => {
-      if (!this.state.lb) return;
-      if (e.key === 'Escape') this.closeLb();
-      if (e.key === 'ArrowRight') this.step(1);
-      if (e.key === 'ArrowLeft') this.step(-1);
-    };
-    this.onHash = () => { if (location.hash === '#resume') this.setTab('resume'); };
-    window.addEventListener('keydown', this.onKey);
-    this.onResize = () => { const vw = window.innerWidth; if ((vw < 640) !== (this.state.vw < 640) || (vw < 960) !== (this.state.vw < 960)) this.setState({ vw }); };
-    window.addEventListener('resize', this.onResize);
+    this.fromHash(true);
+    this.onHash = () => this.fromHash(false);
     window.addEventListener('hashchange', this.onHash);
-    this.onScroll = () => { const t = window.scrollY > 700; if (t !== !!this.state.showTop) this.setState({ showTop: t }); };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.onMsg = e => { const h = e.data && e.data.mascotH; if (h && Math.abs(h - (this.state.mascotH || 0)) > 2) this.setState({ mascotH: h }); };
-    window.addEventListener('message', this.onMsg);
-    this.playVideo();
+    this.onKey = e => {
+      if (e.key === 'Escape') { if (this.state.lb) this.closeLb(); if (this.state.strat) this.closeStrat(); if (this.state.menu) this.setState({ menu: false }); }
+      if (this.state.lb && e.key === 'ArrowRight') this.step(1);
+      if (this.state.lb && e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.observe();
   }
-  componentDidUpdate() { this.playVideo(); }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('message', this.onMsg); }
-  playVideo() { [this.videoRef.current, this.mascotRef.current].forEach(v => { if (v && !this.reduced && v.paused && !v._tried) { v._tried = true; v.play().catch(() => {}); } }); }
-
-  setTab(tab, target) {
-    this.setState({ tab }, () => {
-      try { history.replaceState(null, '', tab === 'resume' ? '#resume' : location.pathname + location.search); } catch (e) {}
-      requestAnimationFrame(() => {
-        const el = target && document.getElementById(target);
-        window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 72 : 0, behavior: el ? 'smooth' : 'auto' });
-      });
-    });
+  componentDidUpdate() { this.observe(); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); window.removeEventListener('keydown', this.onKey); if (this.io) this.io.disconnect(); }
+  observe() {
+    if (typeof IntersectionObserver === 'undefined' || this.reduced) { document.querySelectorAll('.rv').forEach(el => el.classList.add('in')); return; }
+    if (!this.io) this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    requestAnimationFrame(() => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io.observe(el)));
+  }
+  fromHash(first) {
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    if (h.startsWith('works-')) { const k = h.slice(6); if (CATS.some(c => c.key === k)) return this.setState({ view: 'works', cat: k, menu: false }, () => window.scrollTo(0, 0)); }
+    if (h.startsWith('case-')) { const id = h.slice(5); if (CASES.some(c => c.id === id)) return this.setState({ view: 'case', caseId: id, menu: false }, () => window.scrollTo(0, 0)); }
+    if (h === 'resume') return this.setState({ view: 'resume', menu: false }, () => window.scrollTo(0, 0));
+    if (this.state.view !== 'home') this.setState({ view: 'home', menu: false }, () => this.scrollTo(h));
+  }
+  setHash(h) { try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { location.hash = h; } }
+  go(view, extra) {
+    const st = { view, menu: false };
+    if (view === 'works') st.cat = extra;
+    if (view === 'case') st.caseId = extra;
+    this.setHash(view === 'works' ? 'works-' + extra : view === 'case' ? 'case-' + extra : view === 'resume' ? 'resume' : '');
+    this.setState(st, () => window.scrollTo({ top: 0, behavior: 'auto' }));
+  }
+  scrollTo(id) {
+    requestAnimationFrame(() => setTimeout(() => {
+      const el = id && document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: this.reduced ? 'auto' : 'smooth' });
+    }, 30));
+  }
+  goHome(anchor) {
+    this.setHash(anchor || '');
+    if (this.state.view !== 'home' || this.state.menu) this.setState({ view: 'home', menu: false }, () => anchor ? this.scrollTo(anchor) : window.scrollTo(0, 0));
+    else anchor ? this.scrollTo(anchor) : window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   openLb(items, i, group) { this.setState({ lb: { items, i, group } }); document.body.style.overflow = 'hidden'; }
   closeLb() { this.setState({ lb: null }); document.body.style.overflow = ''; }
   step(d) { this.setState(s => { const n = s.lb.items.length; return { lb: { ...s.lb, i: (s.lb.i + d + n) % n } }; }); }
-  copy(key, text) {
-    const done = () => { this.setState({ copied: key }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: null }), 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => this.fallbackCopy(text, done)); else this.fallbackCopy(text, done);
-  }
-  fallbackCopy(text, done) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
+  openStrat(s) { this.setState({ strat: s }); document.body.style.overflow = 'hidden'; }
+  closeStrat() { this.setState({ strat: null }); document.body.style.overflow = ''; }
+  pv(f) { return e => { if (e && e.preventDefault) e.preventDefault(); f(); }; }
 
-  blobs(set) {
-    if (this.props.showBlobs === false) return null;
-    const anim = (k, d) => this.reduced ? 'none' : `${k} ${d}s ease-in-out infinite`;
-    const sphere = (s, i) => React.createElement('div', { key: i, style: { position: 'absolute', left: s.x, top: s.y, width: s.s, height: s.s, borderRadius: '50%', background: 'radial-gradient(circle at 34% 28%, #FFE0C7 0%, #FF9A5C 32%, #E85A1E 64%, #93300B 100%)', filter: `blur(${s.b}px)`, opacity: s.o || 1, animation: anim(s.k || 'floatA', s.d || 9) } });
-    const ring = (s, i) => React.createElement('div', { key: i, style: { position: 'absolute', left: s.x, top: s.y, width: s.s, height: s.s, filter: `blur(${s.b}px)`, animation: anim(s.k || 'floatB', s.d || 11) } },
-      React.createElement('div', { style: { width: '100%', height: '100%', borderRadius: '50%', border: `${Math.round(s.s * 0.13)}px solid #FFA36C`, boxShadow: 'inset 10px 10px 20px rgba(255,236,220,.7), inset -12px -14px 24px rgba(170,55,12,.55), 0 30px 60px rgba(210,90,30,.25)', transform: `rotate(${s.r}deg) scaleY(.6)` } }));
-    const sets = {
-      hero: [
-        { t: 's', x: '72%', y: '-14%', s: 'clamp(280px,38vw,560px)', b: 6 },
-        { t: 'r', x: '18%', y: '-6%', s: 'clamp(150px,18vw,260px)', b: 2, r: -28 },
-        { t: 's', x: '-3%', y: '46%', s: 'clamp(80px,9vw,130px)', b: 1, k: 'floatB', d: 7 },
-        { t: 'r', x: '58%', y: '70%', s: 'clamp(140px,16vw,240px)', b: 8, r: 18, d: 13 },
-        { t: 's', x: '93%', y: '62%', s: 'clamp(60px,6vw,90px)', b: 3, d: 8 }
-      ],
-      contact: [
-        { t: 's', x: '-8%', y: '30%', s: 'clamp(240px,30vw,440px)', b: 10 },
-        { t: 'r', x: '78%', y: '-10%', s: 'clamp(160px,18vw,280px)', b: 3, r: 24 },
-        { t: 's', x: '86%', y: '66%', s: 'clamp(70px,8vw,120px)', b: 1, k: 'floatB', d: 7 }
-      ]
-    };
-    return sets[set].map((s, i) => s.t === 's' ? sphere(s, i) : ring(s, i));
+  caseData(id) {
+    const ci = CASES.findIndex(c => c.id === id); const c = CASES[ci]; if (!c) return null;
+    const cat = CAT_OF(id), catInfo = CATS.find(x => x.key === cat);
+    const order = CASES.filter(x => x.id !== 'logo');
+    const ni = (order.findIndex(x => x.id === id) + 1) % order.length, next = order[ni];
+    const out = { id, num: pad(ci + 1), name: c.name, sphere: c.sphere, lead: c.lead, did: c.did || [], hasNote: !!c.note, note: c.note || '',
+      hasLink: !!c.link, linkLabel: c.link ? c.link[0] : '', linkHref: c.link ? c.link[1] : '',
+      hasDemo: !!c.demo, demoLabel: c.demo ? c.demo[0] : '', demoHref: c.demo ? c.demo[1] : '',
+      colors: (c.colors || []).map(hex => ({ hex, fg: lum(hex) > 0.4 ? '#16130F' : '#F6F4F1' })),
+      catKey: cat, catLabel: catInfo.label, goCat: this.pv(() => this.go('works', cat)),
+      nextId: next.id, nextName: next.name, goNext: this.pv(() => this.go('case', next.id)),
+      isVideo: !!c.videos, isLogo: !!c.logos, isGallery: !c.logos && !c.videos, hasExtra: !!c.extra, hasCover: !c.logos && !c.videos, cover: { open: () => {}, src: '', cap: '' }, rest: [], extra: [], tiles: [], videos: [], count: '' };
+    if (c.videos) out.videos = c.videos.map(([n, cap], i) => ({ src: `img/mascot/${n}.mp4`, poster: `img/mascot/${n}.jpg`, cap, n: pad(i + 1) }));
+    else if (c.logos) {
+      const items = LOGOS.map(l => ({ src: V + l[2] + '.jpg', cap: `${l[0]} — ${l[1]}` }));
+      out.tiles = LOGOS.map((l, i) => ({ src: V + l[2] + '.jpg', name: l[0], sphere: l[1], bg: '#ddd', open: () => this.openLb(items, i, 'Логотипы') }));
+    } else {
+      const items = c.caps.map((cap, i) => ({ src: `img/${c.dir}/${pad(i + 1)}.jpg`, cap }));
+      const all = items.map((it, i) => ({ ...it, t: `img/${c.dir}/t/${pad(i + 1)}.webp`, n: pad(i + 1), open: () => this.openLb(items, i, c.name) }));
+      out.cover = all[0]; out.rest = all.slice(1); out.count = String(all.length);
+    }
+    if (c.extra) {
+      const ex = c.extra.caps.map((cap, i) => ({ src: `img/${c.extra.dir}/${pad(i + 1)}.jpg`, cap }));
+      out.extra = ex.map((it, i) => ({ ...it, t: `img/${c.extra.dir}/t/${pad(i + 1)}.webp`, open: () => this.openLb(ex, i, 'Джек Танкер · Мерч и носители') }));
+    }
+    return out;
+  }
+
+  worksItems(cat) {
+    const caseItem = (id, img, tag, title) => { const c = CASES.find(x => x.id === id); return { title: title || c.name, tag, img: V + img + '.jpg', href: '#case-' + id, target: '_self', go: this.pv(() => this.go('case', id)), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' }; };
+    if (cat === 'brand') return BRAND.map(([id, img, tag]) => caseItem(id, img, tag));
+    if (cat === 'logo') { const items = LOGOS.map(l => ({ src: V + l[2] + '.jpg', cap: `${l[0]} — ${l[1]}` })); return LOGOS.map((l, i) => ({ title: l[0], tag: l[1], img: V + l[2] + '.jpg', href: '#works-logo', target: '_self', go: this.pv(() => this.openLb(items, i, 'Логотипы')), isImg: true, isVid: false, fit: 'cover', bg: '#ddd', vid: '' })); }
+    if (cat === 'web') return [caseItem('jack-site', 'jack-site', 'Сайт · маркет напитков по подписке'), caseItem('svoboda', 'svoboda', 'Дизайн-система сайта'),
+      ...SITES.map(s => ({ title: s.name, tag: s.quote + ' ↗', img: `https://s.wordpress.com/mshots/v1/${encodeURIComponent(s.href)}?w=1600&h=1000`, href: s.href, target: '_blank', go: () => {}, isImg: true, isVid: false, fit: 'cover', bg: '#E2E2DE', vid: '' }))];
+    if (cat === 'app') return APPS.map(([id, img, tag]) => caseItem(id, img, tag));
+    if (cat === 'merch') return MERCH.map(([id, img, title, tag]) => img === 'VIDEO'
+      ? { title, tag, img: V + 'mascot3d-poster.jpg', vid: V + 'mascot3d.mp4', href: '#case-mascot', target: '_self', go: this.pv(() => this.go('case', 'mascot')), isImg: false, isVid: true, fit: 'cover', bg: '#EEE9DF' }
+      : caseItem(id, img, tag, title));
+    return [];
   }
 
   renderVals() {
-    const { tab, filter, lb, copied } = this.state;
-    const active = { bg: 'var(--card)', sh: '0 2px 10px rgba(0,0,0,.08)' }, idle = { bg: 'transparent', sh: 'none' };
-    const ticks = Array.from({ length: 14 }, (_, k) => { const y = 2013 + k; const z = y >= 2019 && y <= 2025; return { h: (16 + k * 2.6) + 'px', c: z ? 'var(--acc)' : y > 2025 ? 'var(--mute2)' : 'var(--ink)', dot: y === 2025 }; });
-
-    const cases = CASES.map((c, ci) => ({ c, num: pad(ci + 1) })).filter(({ c }) => filter === 'all' || c.f.includes(filter)).map(({ c, num }) => {
-      const out = { num, anchor: 'case-' + c.id, name: c.name, sphere: c.sphere, lead: c.lead, did: c.did, hasNote: !!c.note, note: c.note || '',
-        hasLink: !!c.link, linkLabel: c.link ? c.link[0] : '', linkHref: c.link ? c.link[1] : '',
-        swatches: c.colors.map(hex => ({ hex, fg: lum(hex) > 0.4 ? '#16130F' : '#F6F4F1' })), isLogo: !!c.logos, isGallery: !c.logos && !c.videos, isVideo: !!c.videos, hasExtra: !!c.extra,
-        hasDemo: !!c.demo, demoLabel: c.demo ? c.demo[0] : '', demoHref: c.demo ? c.demo[1] : '' };
-      if (c.videos) {
-        const v = c.videos.map(([n, cap], i) => ({ src: `img/mascot/${n}.mp4`, poster: `img/mascot/${n}.jpg`, cap, n: pad(i + 1), hover: e => { if (!this.reduced) e.currentTarget.play().catch(() => {}); }, leave: e => e.currentTarget.pause() }));
-        out.vCover = v[0]; out.vRest = v.slice(1);
-        return out;
-      }
-      if (c.logos) {
-        const items = c.logos.map((l, i) => ({ src: `img/logos/${pad(i + 1)}.jpg`, t: `img/logos/t/${pad(i + 1)}.webp`, cap: `${l[0]} — ${l[1]}` }));
-        out.tiles = c.logos.map((l, i) => ({ src: items[i].t, cap: items[i].cap, name: l[0], sphere: l[1], bg: l[2], open: () => this.openLb(items, i, c.name) }));
-      } else {
-        const items = c.caps.map((cap, i) => ({ src: `img/${c.dir}/${pad(i + 1)}.jpg`, cap }));
-        const all = items.map((it, i) => ({ ...it, t: `img/${c.dir}/t/${pad(i + 1)}.webp`, n: pad(i + 1), open: () => this.openLb(items, i, c.name) }));
-        out.cover = all[0]; out.rest = all.slice(1);
-      }
-      if (c.extra) {
-        const ex = c.extra.caps.map((cap, i) => ({ src: `img/${c.extra.dir}/${pad(i + 1)}.jpg`, cap }));
-        out.extraItems = ex.map((it, i) => ({ ...it, t: `img/${c.extra.dir}/t/${pad(i + 1)}.webp`, n: pad(i + 1), open: () => this.openLb(ex, i, 'Джек Танкер · Мерч и носители') }));
-      }
-      return out;
-    });
-
+    const { view, cat, caseId, menu, lb, strat } = this.state;
+    const counts = Object.fromEntries(CATS.map(c => [c.key, this.worksItems(c.key).length]));
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const menuCats = CATS.map(c => ({ ...c, count: counts[c.key], go: this.pv(() => this.go('works', c.key)), cur: view === 'works' && cat === c.key ? 'page' : 'false', bg: view === 'works' && cat === c.key ? '#111' : '#F4F4F2', fg: view === 'works' && cat === c.key ? '#fff' : '#111' }));
+    const featIds = ['kalka', 'noty', 'galereya', 'prostor', 'siluet', 'jack'];
+    const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
+    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],null,['case','siluet'],['case','olha'],['case','jack'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['works','logo']];
+    const heroGo = Object.fromEntries(heroIds.map((x, i) => ['h' + i, x ? this.pv(() => this.go(x[0], x[1])) : null]));
+    const wk = CATS.find(c => c.key === cat) || CATS[0];
+    const cs = view === 'case' && caseId ? this.caseData(caseId) : null;
     const cur = lb ? lb.items[lb.i] : null;
-    let tx = 0;
-    const density = this.props.galleryDensity ?? 'Средняя';
-    const st = !!this.state.showTop && !lb;
+    const sm = strat || { name: '', url: 'about:blank', kicker: '' };
     return {
+      isHome: view === 'home', isWorks: view === 'works', isCase: view === 'case' && !!cs, isResume: view === 'resume',
+      total, allLabel: 'Смотреть все работы (' + total + ') →', menuCats, featured, heroGo, menuOpen: menu,
+      menuBg: menu ? 'rgba(255,255,255,0.22)' : 'transparent',
+      toggleMenu: () => this.setState({ menu: !menu }),
+      goHomeTop: this.pv(() => this.goHome('')),
+      goResume: this.pv(() => this.go('resume')),
+      goAllWorks: this.pv(() => this.go('works', 'brand')),
+      nav: { about: this.pv(() => this.goHome('about')), strategies: this.pv(() => this.goHome('strategies')), contact: this.pv(() => this.goHome('contact')), portfolio: this.pv(() => this.goHome('portfolio')) },
+      wk: { ...wk, count: counts[wk.key] }, wItems: view === 'works' ? this.worksItems(cat) : [],
+      cs: cs || { id: '', did: [], colors: [], rest: [], extra: [], tiles: [], videos: [], cover: {} },
+      facts4: [{ k: 'Опыт', v: '13', d: 'лет в маркетинге' }, { k: 'Работы', v: '30+', d: 'брендбуков и логобуков' }, { k: 'Команда', v: '40', d: 'человек, два отдела' }, { k: 'Регионы', v: '4', d: 'новых запустила с командой' }],
+      strats: STRATEGIES.map((s, i) => ({ ...s, n: pad(i + 1), bg: STRAT_COLORS[i][0], fg: STRAT_COLORS[i][1], line: STRAT_COLORS[i][1] === '#fff' ? 'rgba(255,255,255,.25)' : 'rgba(17,17,17,.2)', open: () => this.openStrat({ name: s.name + ' — «' + s.idea + '»', url: s.url, kicker: 'Коммуникационная стратегия · ' + s.city }) })),
+      openCommercial: () => this.openStrat({ name: 'Коммерческая стратегия ЖК', url: CM, kicker: 'Продукт, УТП, воронка продаж' }),
+      stratOpen: !!strat, sm, closeStrat: () => this.closeStrat(),
+      topAwards: [{ big: 'Девелопер года', t: 'Federal Urban Awards', org: 'Премия', y: '2024' }, { big: 'Топ-4', t: 'застройщиков России по потребительским качествам жилья', org: 'ЕРЗ', y: '2025' }, { big: '7 наград', t: 'главного градостроительного конкурса ТОП ЖК', org: 'ТОП ЖК', y: '2025' }],
+      moreAwards: AWARDS.slice(3).map(a => ({ t: a[0], d: a[1] })), events2: EVENTS.slice(0, 2),
+      footTop: view === 'home' ? '0' : 'clamp(64px,8vw,120px)',
+      rName: this.rName, rContact: this.rContact, rTask: this.rTask,
+      sendForm: e => { e.preventDefault(); const n = (this.rName.current && this.rName.current.value) || '', c = (this.rContact.current && this.rContact.current.value) || '', t = (this.rTask.current && this.rTask.current.value) || '';
+        const body = `Имя: ${n}\nКонтакт: ${c}\nЗадача: ${t}`; window.location.href = 'mailto:pos.720@yandex.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(body); },
       toTop: () => window.scrollTo({ top: 0, behavior: this.reduced ? 'auto' : 'smooth' }),
-      topOp: st ? 1 : 0, topY: st ? '0' : '12px', topPe: st ? 'auto' : 'none',
-      theme: ({ 'Системная': 'auto', 'Светлая': 'light', 'Тёмная': 'dark' })[this.props.theme ?? 'Системная'] || 'auto',
-      wide: this.state.vw >= 960,
-      hdr: this.state.vw < 640 ? { navDisplay: 'contents', tabsOrder: 3, tabsFlex: '1 1 100%' } : { navDisplay: 'flex', tabsOrder: 0, tabsFlex: '0 0 auto' },
-      isPortfolio: tab === 'portfolio', isResume: tab === 'resume',
-      tabA: tab === 'portfolio' ? active : idle, tabB: tab === 'resume' ? active : idle,
-      showPortfolio: () => this.setTab('portfolio'), showResume: () => this.setTab('resume'),
-      goTop: e => { e.preventDefault(); this.setTab('portfolio'); },
-      heroBlobs: this.blobs('hero'), contactBlobs: this.blobs('contact'),
-      ticks,
-      help: HELP.map(h => ({ ...h, items: h.items.map((it, i) => ({ n: pad(i + 1), b: it[0], t: it[1] })) })),
-      filters: FILTERS.map(([k, label]) => ({ label, ...(filter === k ? active : idle), onClick: () => this.setState({ filter: k }) })),
-      cases, visibleCount: cases.length + (filter === 'all' ? STRAT_DOCS.length : ['com','cmm'].includes(filter) ? 1 : 0),
-      thumbMin: density === 'Крупная' ? '420px' : density === 'Плотная' ? '200px' : '280px',
-      videoRef: this.videoRef, videoControls: this.reduced, mascotH: (this.state.mascotH || Math.round(Math.min(this.state.vw, 1320) * 0.5625 + 200)) + 'px',
-      sites: SITES.map((s, i) => ({ ...s, n: pad(i + 1), host: s.href.replace(/^https?:\/\//, '').replace(/\/$/, ''), shot: `https://s.wordpress.com/mshots/v1/${encodeURIComponent(s.href)}?w=1200&h=750` })),
-      steps: STEPS.map((s, i) => ({ n: pad(i + 1), t: s[0], d: s[1] })),
-      ladder: LADDER, duties: DUTIES, strategies: STRATEGIES.map(s => ({ ...s, shot: SHOT(s.url) })),
-      stratDocs: STRAT_DOCS.filter(s => !['com','cmm'].includes(filter) || s.f === filter).map(s => ({ ...s, host: s.href.replace(/^https?:\/\//, '').replace(/\/$/, ''), shot: SHOT(s.href), pages: STRAT_PAGES[s.f].map(([label, href]) => ({ label, href, shot: TALL(href) })) })),
-      stratToc: STRAT_DOCS.map((s, i) => ({ s, num: pad(CASES.length + i + 1) })).filter(({ s }) => filter === 'all' || s.f === filter).map(({ s, num }) => ({ anchor: s.anchor, name: s.kicker, sphere: s.sphere, num })),
-      awards: AWARDS.map((a, i) => ({ n: pad(i + 1), t: a[0], d: a[1] })), events: EVENTS,
       facts: FACTS.map(f => ({ k: f[0], v: f[1] })),
-      practiceLinks: PRACTICE.map(p => ({ t: p[0], l: p[1], id: p[2], go: e => { e.preventDefault(); if (p[2] === 'cases' || p[2] === 'case-logo' || p[2] === 'case-jack') this.setState({ filter: 'all' }); this.setTab('portfolio', p[2]); } })),
+      practiceLinks: PRACTICE.map(p => ({ t: p[0], l: p[1], id: p[2], go: this.pv(() => p[2] === 'help' ? this.goHome('about') : p[2] === 'case-logo' ? this.go('works', 'logo') : this.goHome('portfolio')) })),
       jobs: JOBS, skills: SKILLS,
-      contacts: CONTACTS.map(([k, v, href, target]) => ({ k, v, href, target, label: copied === k ? 'Скопировано ✓' : 'Копировать', bg: copied === k ? 'var(--acc)' : 'transparent', fg: copied === k ? '#fff' : 'var(--ink)', copy: () => this.copy(k, v) })),
       lbOpen: !!lb,
       lb: cur ? { src: cur.src, cap: cur.cap, group: lb.group, counter: `${pad(lb.i + 1)} / ${pad(lb.items.length)}` } : { src: '', cap: '', group: '', counter: '' },
       lbClose: () => this.closeLb(),
