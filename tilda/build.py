@@ -1,7 +1,7 @@
 import re,sys
 B='https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/'
 s=open('index.html').read()
-body=s[s.index('<x-dc>'):s.rindex('</body>')]
+body=s[s.index('<div id="op-pre"'):s.rindex('</body>')]
 n0=len(re.findall(r'(["\'`(])img/',body))
 body=re.sub(r'(["\'`(])img/',r'\1'+B+'img/',body)
 body=body.replace('href="/vendor/fonts.css"','href="'+B+'vendor/fonts.css"')
