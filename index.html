@@ -91,20 +91,20 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <div class="view">
 <section id="top" style="background:#111;padding:8px">
 <div class="hm" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.6vw,8px);max-width:calc((100vh - 220px) * 3.2);margin:0 auto">
-<a class="t hin" href="#case-kalka" onClick="{{ heroGo.h0 }}" style="animation-delay:0.05s"><img src="img/v2/hero-kalka.jpg" alt="Калька"></a>
+<a class="t hin" href="#case-svoboda" onClick="{{ heroGo.h0 }}" style="animation-delay:0.05s"><img src="img/v2/logo-10.jpg" alt="Свобода Слова"></a>
 <a class="t hin" href="#case-galereya" onClick="{{ heroGo.h1 }}" style="animation-delay:0.10s"><img src="img/v2/hero-galereya.jpg" alt="Галерея современного искусства"></a>
 <a class="t hin" href="#case-prostor" onClick="{{ heroGo.h2 }}" style="animation-delay:0.15s"><img src="img/v2/hero-prostor.jpg" alt="Простор"></a>
 <a class="t hin" href="#case-noty" onClick="{{ heroGo.h3 }}" style="animation-delay:0.20s"><img src="img/v2/hero-noty.jpg" alt="Ноты"></a>
-<a class="t hin hide-d" href="#works-logo" onClick="{{ heroGo.h4 }}" style="animation-delay:0.25s"><img src="img/v2/logo-06.jpg" alt="Природа проектирования"></a>
+<a class="t hin" href="#case-letopis" onClick="{{ heroGo.h4 }}" style="animation-delay:0.25s"><img src="img/v2/hero-letopis.jpg" alt="Летопись"></a>
 <a class="t hin" href="#case-olha" onClick="{{ heroGo.h5 }}" style="animation-delay:0.30s"><img src="img/v2/hero-olha.jpg" alt="Ольха"></a>
 <div class="t hin ph" style="aspect-ratio:auto;animation-delay:0.35s"><img src="img/v2/olga.jpg" alt="Ольга Пегушина" style="object-position:center 30%"></div>
-<a class="t hin" href="#works-logo" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="img/v2/logo-07.jpg" alt="М и М"></a>
-<a class="t hin" href="#case-letopis" onClick="{{ heroGo.h8 }}" style="animation-delay:0.45s"><img src="img/v2/hero-letopis.jpg" alt="Летопись"></a>
+<a class="t hin hide-d" href="#works-logo" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="img/v2/logo-07.jpg" alt="М и М"></a>
+<a class="t hin" href="#case-zelenyi" onClick="{{ heroGo.h8 }}" style="animation-delay:0.45s"><img src="img/v2/hero-zelenyi.jpg" alt="Зелёный свет"></a>
 <a class="t hin" href="#case-aura" onClick="{{ heroGo.h9 }}" style="animation-delay:0.50s"><img src="img/v2/hero-aura.jpg" alt="Аура"></a>
 <a class="t hin" href="#case-kind" onClick="{{ heroGo.h10 }}" style="animation-delay:0.55s"><img src="img/v2/hero-kind.jpg" alt="Kind Stories"></a>
 <a class="t hin" href="#case-gori" onClick="{{ heroGo.h11 }}" style="animation-delay:0.60s"><img src="img/v2/hero-gori.jpg" alt="Гори Ясно"></a>
 <a class="t hin" href="#case-kultura" onClick="{{ heroGo.h12 }}" style="animation-delay:0.65s;background:#BFDF3C"><img src="img/v2/kultura-logo.jpg" alt="Культура девелопмента"></a>
-<a class="t hin" href="#case-svoboda" onClick="{{ heroGo.h13 }}" style="animation-delay:0.70s"><img src="img/v2/logo-10.jpg" alt="Свобода Слова"></a>
+<a class="t hin" href="#case-kalka" onClick="{{ heroGo.h13 }}" style="animation-delay:0.70s"><img src="img/v2/hero-kalka.jpg" alt="Калька"></a>
 <a class="t hin" href="#case-jack" onClick="{{ heroGo.h14 }}" style="animation-delay:0.75s"><img src="img/v2/hero-jack.jpg" alt="Джек Танкер"></a>
 <a class="t hin" href="#case-siluet" onClick="{{ heroGo.h15 }}" style="animation-delay:0.80s"><img src="img/v2/hero-siluet.jpg" alt="Силуэт"></a>
 <a class="t hin hide-d" href="#works-logo" onClick="{{ heroGo.h16 }}" style="animation-delay:0.85s"><img src="img/v2/logo-04.jpg" alt="Калькулятор девелопера"></a>
@@ -631,6 +631,7 @@ const JOBS = [
 ];
 const SKILLS = 'маркетинговая стратегия — бренд-платформа — позиционирование — tone of voice — коммуникационная стратегия — медиастратегия — продукт и УТП — исследования и CJM — лидогенерация — performance-маркетинг — веб-аналитика — PR и SERM — события и туры — выход в новые регионы — управление командой — бюджет и подрядчики — нейминг — брендинг — брендбуки — сайты и лендинги'.split(' — ');
 
+
 function lum(hex){const h=hex.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);return 0.2126*r+0.7152*g+0.0722*b;}
 const V = 'img/v2/';
 const CATS = [
@@ -752,7 +753,7 @@ class Component extends DCLogic {
     const menuCats = CATS.map(c => ({ ...c, count: counts[c.key], go: this.pv(() => this.go('works', c.key)), cur: view === 'works' && cat === c.key ? 'page' : 'false', bg: view === 'works' && cat === c.key ? '#111' : '#F4F4F2', fg: view === 'works' && cat === c.key ? '#fff' : '#111' }));
     const featIds = ['kalka', 'noty', 'galereya', 'prostor', 'siluet', 'jack'];
     const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
-    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],['works','logo'],['case','olha'],null,['works','logo'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['case','jack'],['case','siluet'],['works','logo']];
+    const heroIds = [['case','svoboda'],['case','galereya'],['case','prostor'],['case','noty'],['case','letopis'],['case','olha'],null,['works','logo'],['case','zelenyi'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','kalka'],['case','jack'],['case','siluet'],['works','logo']];
     const heroGo = Object.fromEntries(heroIds.map((x, i) => ['h' + i, x ? this.pv(() => this.go(x[0], x[1])) : null]));
     const wk = CATS.find(c => c.key === cat) || CATS[0];
     const cs = view === 'case' && caseId ? this.caseData(caseId) : null;
