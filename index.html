@@ -42,6 +42,8 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .view{animation:fadeIn .5s ease both}
 .mnav{display:none}
+.hm{grid-auto-flow:dense}.hm>.ph{grid-column:1;grid-row:2 / span 2}
+@media (max-width:760px){.hm{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hin,.view{animation:none}}
 @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g12>*{grid-column:1/-1!important}.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:760px){.dnav{display:none!important}.mnav{display:flex}.g2{grid-template-columns:minmax(0,1fr)!important}.g3{grid-template-columns:minmax(0,1fr)!important}.g2m{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hide-s{display:none!important}.ttl{flex-direction:column!important;align-items:flex-start!important}}
@@ -52,7 +54,7 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <!-- ШАПКА -->
 <header style="position:sticky;top:0;z-index:50;background:rgba(17,17,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff">
 <div style="padding:12px clamp(16px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;font-weight:500">
-<a href="#top" onClick="{{ goHomeTop }}" style="font-size:15px;font-weight:600">Ольга Пегушина ®</a>
+<a href="#top" onClick="{{ goHomeTop }}" style="display:flex;flex-direction:column;gap:2px;line-height:1.1"><span style="font-size:15px;font-weight:600">Ольга Пегушина ®</span><span style="font-size:11px;font-weight:400;color:#A5A5A0">бренд-стратег, маркетолог и дизайнер</span></a>
 <nav class="dnav" style="display:flex;gap:26px;align-items:center" aria-label="Главное меню">
 <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font:inherit;color:#fff;background:{{ menuBg }};border:0;cursor:pointer;padding:8px 14px;border-radius:999px">Работы <span style="opacity:.55">({{ total }})</span></button>
 <a class="nl" href="#about" onClick="{{ nav.about }}">Обо мне</a>
@@ -88,14 +90,14 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div class="view">
 <section id="top" style="background:#111;padding:8px">
-<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.6vw,8px)">
+<div class="hm" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.6vw,8px);max-width:calc((100vh - 220px) * 3.2);margin:0 auto">
 <a class="t hin" href="#case-kalka" onClick="{{ heroGo.h0 }}" style="animation-delay:0.05s"><img src="img/v2/hero-kalka.jpg" alt="Калька"></a>
 <a class="t hin" href="#case-galereya" onClick="{{ heroGo.h1 }}" style="animation-delay:0.10s"><img src="img/v2/hero-galereya.jpg" alt="Галерея современного искусства"></a>
 <a class="t hin" href="#case-prostor" onClick="{{ heroGo.h2 }}" style="animation-delay:0.15s"><img src="img/v2/hero-prostor.jpg" alt="Простор"></a>
 <a class="t hin" href="#case-noty" onClick="{{ heroGo.h3 }}" style="animation-delay:0.20s"><img src="img/v2/hero-noty.jpg" alt="Ноты"></a>
-<div class="t hin" style="grid-row:span 2;aspect-ratio:auto;animation-delay:0.25s"><img src="img/v2/olga.jpg" alt="Ольга Пегушина" style="object-position:center 30%"></div>
-<a class="t hin" href="#case-siluet" onClick="{{ heroGo.h5 }}" style="animation-delay:0.30s"><img src="img/v2/hero-siluet.jpg" alt="Силуэт"></a>
-<a class="t hin" href="#case-olha" onClick="{{ heroGo.h6 }}" style="animation-delay:0.35s"><img src="img/v2/hero-olha.jpg" alt="Ольха"></a>
+<a class="t hin" href="#case-siluet" onClick="{{ heroGo.h4 }}" style="animation-delay:0.25s"><img src="img/v2/hero-siluet.jpg" alt="Силуэт"></a>
+<a class="t hin" href="#case-olha" onClick="{{ heroGo.h5 }}" style="animation-delay:0.30s"><img src="img/v2/hero-olha.jpg" alt="Ольха"></a>
+<div class="t hin ph" style="aspect-ratio:auto;animation-delay:0.35s"><img src="img/v2/olga.jpg" alt="Ольга Пегушина" style="object-position:center 30%"></div>
 <a class="t hin" href="#case-jack" onClick="{{ heroGo.h7 }}" style="animation-delay:0.40s"><img src="img/v2/hero-jack.jpg" alt="Джек Танкер"></a>
 <a class="t hin" href="#case-letopis" onClick="{{ heroGo.h8 }}" style="animation-delay:0.45s"><img src="img/v2/hero-letopis.jpg" alt="Летопись"></a>
 <a class="t hin" href="#case-aura" onClick="{{ heroGo.h9 }}" style="animation-delay:0.50s"><img src="img/v2/hero-aura.jpg" alt="Аура"></a>
@@ -104,11 +106,13 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <a class="t hin" href="#case-kultura" onClick="{{ heroGo.h12 }}" style="animation-delay:0.65s;background:#BFDF3C"><img src="img/v2/kultura-logo.jpg" alt="Культура девелопмента"></a>
 <a class="t hin" href="#case-svoboda" onClick="{{ heroGo.h13 }}" style="animation-delay:0.70s"><img src="img/v2/logo-10.jpg" alt="Свобода Слова"></a>
 <a class="t hin" href="#works-logo" onClick="{{ heroGo.h14 }}" style="animation-delay:0.75s"><img src="img/v2/logo-07.jpg" alt="М и М"></a>
+<a class="t hin hide-s" href="#works-logo" onClick="{{ heroGo.h15 }}" style="animation-delay:0.80s"><img src="img/v2/logo-06.jpg" alt="Природа проектирования"></a>
+<a class="t hin hide-s" href="#works-logo" onClick="{{ heroGo.h16 }}" style="animation-delay:0.85s"><img src="img/v2/logo-04.jpg" alt="Калькулятор девелопера"></a>
 </div>
-<div class="hin" style="animation-delay:.6s;margin-top:clamp(4px,.6vw,8px);background:#181818;border-radius:6px;padding:clamp(14px,2.4vw,34px) clamp(12px,2vw,32px);display:flex;align-items:center;gap:clamp(10px,3vw,40px);color:#fff">
-<span style="font-size:clamp(34px,8.6vw,128px);font-weight:600;letter-spacing:-0.06em;line-height:.82">Ольга</span>
+<div class="hin" style="animation-delay:.6s;margin:clamp(4px,.6vw,8px) auto 0;max-width:calc((100vh - 220px) * 3.2);background:#181818;border-radius:6px;padding:clamp(14px,1.8vw,26px) clamp(12px,2vw,32px);display:flex;align-items:center;gap:clamp(10px,3vw,40px);color:#fff">
+<span style="font-size:clamp(34px,6.4vw,104px);font-weight:600;letter-spacing:-0.06em;line-height:.82">Ольга</span>
 <span style="flex-grow:1;height:clamp(2px,.25vw,3px);background:#fff"></span>
-<span style="font-size:clamp(34px,8.6vw,128px);font-weight:600;letter-spacing:-0.06em;line-height:.82;white-space:nowrap">Пегушина<sup style="font-size:.3em;vertical-align:top;margin-left:6px">®</sup></span>
+<span style="font-size:clamp(34px,6.4vw,104px);font-weight:600;letter-spacing:-0.06em;line-height:.82;white-space:nowrap">Пегушина<sup style="font-size:.3em;vertical-align:top;margin-left:6px">®</sup></span>
 </div>
 </section>
 
@@ -744,7 +748,7 @@ class Component extends DCLogic {
     const menuCats = CATS.map(c => ({ ...c, count: counts[c.key], go: this.pv(() => this.go('works', c.key)), cur: view === 'works' && cat === c.key ? 'page' : 'false', bg: view === 'works' && cat === c.key ? '#111' : '#F4F4F2', fg: view === 'works' && cat === c.key ? '#fff' : '#111' }));
     const featIds = ['kalka', 'noty', 'galereya', 'prostor', 'siluet', 'jack'];
     const featured = featIds.map(id => { const b = BRAND.find(x => x[0] === id); return { title: CASES.find(c => c.id === id).name, tag: b[2], img: V + b[1] + '.jpg', href: '#case-' + id, go: this.pv(() => this.go('case', id)) }; });
-    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],null,['case','siluet'],['case','olha'],['case','jack'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['works','logo']];
+    const heroIds = [['case','kalka'],['case','galereya'],['case','prostor'],['case','noty'],['case','siluet'],['case','olha'],null,['case','jack'],['case','letopis'],['case','aura'],['case','kind'],['case','gori'],['case','kultura'],['case','svoboda'],['works','logo'],['works','logo'],['works','logo']];
     const heroGo = Object.fromEntries(heroIds.map((x, i) => ['h' + i, x ? this.pv(() => this.go(x[0], x[1])) : null]));
     const wk = CATS.find(c => c.key === cat) || CATS[0];
     const cs = view === 'case' && caseId ? this.caseData(caseId) : null;
