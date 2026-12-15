@@ -228,8 +228,8 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Как вас зовут<input ref="{{ rName }}" type="text" name="name" placeholder="Имя" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Telegram или телефон<input ref="{{ rContact }}" type="text" name="contact" placeholder="@username или +7…" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A4A46">Коротко о задаче<textarea ref="{{ rTask }}" name="task" rows="3" placeholder="Например: нужен брендбук для жилого комплекса" style="font:inherit;font-size:17px;padding:15px 18px;border:1px solid #D2D2CD;border-radius:6px;background:#fff;color:#111;resize:vertical"></textarea></label>
-<button type="submit" class="pill" style="font:inherit;font-weight:600;align-self:flex-start;font-size:17px;padding:17px 32px;border:0;cursor:pointer"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>Отправить</button>
-<span style="font-size:12px;color:#6E6E6A">Заявка откроется в вашей почте — останется нажать «отправить».</span>
+<button type="submit" disabled="{{ formBusy }}" class="pill" style="font:inherit;font-weight:600;align-self:flex-start;font-size:17px;padding:17px 32px;border:0;cursor:pointer"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>{{ formBtn }}</button>
+<sc-if value="{{ formMsgOn }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:15px;font-weight:600;color:{{ formMsgColor }}">{{ formMsg }}</span></sc-if>
 </form>
 <div style="grid-column:span 5;background:#111;color:#fff;border-radius:6px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:6px">
 <span style="font-size:12px;color:#A5A5A0;margin-bottom:10px">( Или напишите напрямую )</span>
@@ -314,13 +314,13 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <sc-if value="{{ cs.isGallery }}" hint-placeholder-val="{{ true }}">
 <h2 style="margin:clamp(56px,7vw,96px) 0 28px;font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Брендбук <span style="color:#8E8E89">— {{ cs.count }} разворотов</span></h2>
 <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8px">
-<sc-for list="{{ cs.rest }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:12px"><span class="t"><img src="{{ g.t }}" alt="{{ g.cap }}" loading="lazy"></span><span style="font-size:14px;color:#4A4A46"><b style="color:#111">{{ g.n }}</b> — {{ g.cap }}</span></button></sc-for>
+<sc-for list="{{ cs.rest }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:12px"><span class="t"><img src="{{ g.src }}" alt="{{ g.cap }}" loading="lazy" decoding="async"></span><span style="font-size:14px;color:#4A4A46"><b style="color:#111">{{ g.n }}</b> — {{ g.cap }}</span></button></sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ cs.hasExtra }}" hint-placeholder-val="{{ false }}">
 <h2 style="margin:clamp(56px,7vw,96px) 0 28px;font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-0.055em;line-height:.95">Мерч и носители</h2>
 <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px">
-<sc-for list="{{ cs.extra }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:10px"><span class="t" style="aspect-ratio:1397 / 1080"><img src="{{ g.t }}" alt="{{ g.cap }}" loading="lazy"></span><span style="font-size:14px;color:#4A4A46">{{ g.cap }}</span></button></sc-for>
+<sc-for list="{{ cs.extra }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.open }}" class="rv" style="font:inherit;text-align:left;border:0;padding:0;background:none;cursor:zoom-in;display:flex;flex-direction:column;gap:10px"><span class="t" style="aspect-ratio:1397 / 1080"><img src="{{ g.src }}" alt="{{ g.cap }}" loading="lazy" decoding="async"></span><span style="font-size:14px;color:#4A4A46">{{ g.cap }}</span></button></sc-for>
 </div>
 </sc-if>
 <nav class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:80px" aria-label="Навигация по кейсам">
@@ -451,11 +451,25 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E2E2DE">
 <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:#6E6E6A">( {{ sm.kicker }} )</span><span style="font-size:18px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sm.name }}</span></span>
 <span style="display:flex;gap:8px;align-items:center;flex-shrink:0">
-<a href="{{ sm.url }}" target="_blank" rel="noopener" class="pill" style="font-size:14px;padding:11px 18px">Открыть целиком ↗</a>
+<sc-if value="{{ sm.full }}" hint-placeholder-val="{{ true }}"><a href="{{ sm.url }}" target="_blank" rel="noopener" class="pill" style="font-size:14px;padding:11px 18px">Открыть целиком ↗</a></sc-if>
 <button onClick="{{ closeStrat }}" aria-label="Закрыть" style="width:44px;height:44px;border-radius:50%;border:1px solid #D2D2CD;background:#fff;cursor:pointer;font-size:20px">×</button>
 </span>
 </div>
-<iframe src="{{ sm.url }}" title="{{ sm.name }}" style="flex:1;border:0;width:100%;background:#F4F4F2"></iframe>
+<sc-if value="{{ sm.full }}" hint-placeholder-val="{{ true }}"><iframe src="{{ sm.url }}" title="{{ sm.name }}" style="flex:1;border:0;width:100%;background:#F4F4F2"></iframe></sc-if>
+<sc-if value="{{ sm.partial }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow:auto;background:#F4F4F2">
+<div style="position:relative;height:1500px;overflow:hidden">
+<iframe src="{{ sm.url }}" title="{{ sm.name }} — фрагмент" scrolling="no" tabIndex="-1" style="width:100%;height:1500px;border:0;pointer-events:none;display:block"></iframe>
+<div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to bottom,rgba(244,244,242,0),#F4F4F2 85%)"></div>
+</div>
+<div style="padding:8px clamp(20px,4vw,48px) 48px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+<span style="font-size:12px;color:#6E6E6A">( Это фрагмент )</span>
+<span style="font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-0.04em;line-height:1.05;max-width:640px">Полная коммерческая стратегия — по запросу</span>
+<span style="font-size:15px;line-height:1.55;color:#4A4A46;max-width:520px">Продукт, УТП, отстройка от конкурентов, воронка продаж и цифры — покажу целиком на созвоне.</span>
+<a href="#contact" onClick="{{ stratRequest }}" class="pill" style="background:#F0501E;color:#111;font-size:16px;padding:16px 28px">Запросить полную версию →</a>
+</div>
+</div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -745,7 +759,8 @@ class Component extends DCLogic {
     const wk = CATS.find(c => c.key === cat) || CATS[0];
     const cs = view === 'case' && caseId ? this.caseData(caseId) : null;
     const cur = lb ? lb.items[lb.i] : null;
-    const sm = strat || { name: '', url: 'about:blank', kicker: '' };
+    const sm0 = strat || { name: '', url: 'about:blank', kicker: '' };
+    const sm = { ...sm0, partial: !!sm0.partial, full: !sm0.partial };
     return {
       isHome: view === 'home', isWorks: view === 'works', isCase: view === 'case' && !!cs, isResume: view === 'resume',
       total, allLabel: 'Смотреть все работы (' + total + ') →', menuCats, featured, heroGo, menuOpen: menu,
@@ -759,14 +774,27 @@ class Component extends DCLogic {
       cs: cs || { id: '', did: [], colors: [], rest: [], extra: [], tiles: [], videos: [], cover: {} },
       facts4: [{ k: 'Опыт', v: '13', d: 'лет в маркетинге' }, { k: 'Работы', v: '30+', d: 'брендбуков и логобуков' }, { k: 'Команда', v: '40', d: 'человек, два отдела' }, { k: 'Регионы', v: '4', d: 'новых запустила с командой' }],
       strats: STRATEGIES.map((s, i) => ({ ...s, n: pad(i + 1), bg: STRAT_COLORS[i][0], fg: STRAT_COLORS[i][1], line: STRAT_COLORS[i][1] === '#fff' ? 'rgba(255,255,255,.25)' : 'rgba(17,17,17,.2)', open: () => this.openStrat({ name: s.name + ' — «' + s.idea + '»', url: s.url, kicker: 'Коммуникационная стратегия · ' + s.city }) })),
-      openCommercial: () => this.openStrat({ name: 'Коммерческая стратегия ЖК', url: CM, kicker: 'Продукт, УТП, воронка продаж' }),
+      openCommercial: () => this.openStrat({ name: 'Коммерческая стратегия ЖК', url: CM, kicker: 'Продукт, УТП, воронка продаж', partial: true }),
+      stratRequest: this.pv(() => { this.closeStrat(); this.goHome('contact'); }),
       stratOpen: !!strat, sm, closeStrat: () => this.closeStrat(),
       topAwards: [{ big: 'Девелопер года', t: 'Federal Urban Awards', org: 'Премия', y: '2024' }, { big: 'Топ-4', t: 'застройщиков России по потребительским качествам жилья', org: 'ЕРЗ', y: '2025' }, { big: '7 наград', t: 'главного градостроительного конкурса ТОП ЖК', org: 'ТОП ЖК', y: '2025' }],
       moreAwards: AWARDS.slice(3).map(a => ({ t: a[0], d: a[1] })), events2: EVENTS.slice(0, 2),
       footTop: view === 'home' ? '0' : 'clamp(64px,8vw,120px)',
       rName: this.rName, rContact: this.rContact, rTask: this.rTask,
-      sendForm: e => { e.preventDefault(); const n = (this.rName.current && this.rName.current.value) || '', c = (this.rContact.current && this.rContact.current.value) || '', t = (this.rTask.current && this.rTask.current.value) || '';
-        const body = `Имя: ${n}\nКонтакт: ${c}\nЗадача: ${t}`; window.location.href = 'mailto:pos.720@yandex.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(body); },
+      sendForm: e => { e.preventDefault(); if (this.state.form === 'busy') return;
+        const n = (this.rName.current && this.rName.current.value.trim()) || '', c = (this.rContact.current && this.rContact.current.value.trim()) || '', t = (this.rTask.current && this.rTask.current.value.trim()) || '';
+        if (!c) { this.setState({ form: 'need' }); if (this.rContact.current) this.rContact.current.focus(); return; }
+        this.setState({ form: 'busy' });
+        fetch('https://formsubmit.co/ajax/pos.720@yandex.ru', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ 'Имя': n, 'Контакт': c, 'Задача': t, 'Страница': location.href, _subject: 'Новая заявка с сайта olgapegushina.ru', _template: 'table', _captcha: 'false' }) })
+          .then(r => r.json()).then(j => { if (String(j.success) !== 'true') throw 0; this.setState({ form: 'ok' }); [this.rName, this.rContact, this.rTask].forEach(x => { if (x.current) x.current.value = ''; }); })
+          .catch(() => { this.setState({ form: 'err' }); window.location.href = 'mailto:pos.720@yandex.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(`Имя: ${n}
+Контакт: ${c}
+Задача: ${t}`); }); },
+      formBusy: this.state.form === 'busy', formBtn: this.state.form === 'busy' ? 'Отправляю…' : 'Отправить',
+      formMsgOn: ['ok', 'err', 'need'].includes(this.state.form),
+      formMsg: this.state.form === 'ok' ? 'Спасибо! Заявка у меня — отвечу в ближайшее время.' : this.state.form === 'need' ? 'Оставьте, пожалуйста, Telegram или телефон — чтобы я могла ответить.' : 'Не получилось отправить — открываю почту, чтобы вы могли написать напрямую.',
+      formMsgColor: this.state.form === 'ok' ? '#1E7A3C' : '#B3261E',
       toTop: () => window.scrollTo({ top: 0, behavior: this.reduced ? 'auto' : 'smooth' }),
       facts: FACTS.map(f => ({ k: f[0], v: f[1] })),
       practiceLinks: PRACTICE.map(p => ({ t: p[0], l: p[1], id: p[2], go: this.pv(() => p[2] === 'help' ? this.goHome('about') : p[2] === 'case-logo' ? this.go('works', 'logo') : this.goHome('portfolio')) })),
