@@ -13,5 +13,6 @@ assert 'mascot/index.html' not in body, 'mascot left'
 open('tilda/app.html','w').write(body)
 j=open('support.js').read().replace('"/vendor/',' "'+B+'vendor/'.strip()) if False else open('support.js').read().replace('"/vendor/','"'+B+'vendor/')
 assert j.count(B)==3
+j+=open('tilda/seo-head.js').read()
 open('tilda/support.js','w').write(j)
 print(n0,len(body))
