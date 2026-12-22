@@ -4,7 +4,7 @@
 (function () {
   try {
     var T = "Ольга Пегушина — бренд-стратег: брендбуки для ЖК и бизнеса";
-    var D = "Брендбуки, логотипы, нейминг и коммуникационные стратегии ЖК. 13 лет в маркетинге, 7 — в девелопменте. Работаю удалённо по договору.";
+    var D = "Бренды, в которые влюбляются с первого взгляда. Брендбуки, логотипы и нейминг для ЖК и бизнеса. 7 лет работала на стороне застройщика и знаю, что продаёт.";
     var U = "https://olgapegushina.ru/";
     var IMG = "https://cdn.jsdelivr.net/gh/ghorpadesandeep98-lgtm1/Cherezov@portfolio-site/img/v2/og-image.jpg";
     var head = document.head;
@@ -17,7 +17,7 @@
       document.title = T;
       meta("name", "description", D);
       meta("property", "og:title", "Ольга Пегушина — бренд-стратег и дизайнер");
-      meta("property", "og:description", "Брендбуки, логотипы, сайты и стратегии для девелоперов и бизнеса.");
+      meta("property", "og:description", "Бренды, в которые влюбляются с первого взгляда. Брендбуки, логотипы и нейминг для ЖК и бизнеса.");
       meta("property", "og:url", U);
       meta("property", "og:image", IMG);
       meta("property", "og:type", "website");

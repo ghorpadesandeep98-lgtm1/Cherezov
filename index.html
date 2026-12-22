@@ -335,7 +335,7 @@ a.t:hover img,a:hover>.t img{transform:scale(1.035)}
 <div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 32px;margin-top:28px;align-items:end">
 <div style="grid-column:span 6">
 <div style="font-size:12px;color:#6E6E6A">( Кейс {{ cs.num }} · {{ cs.sphere }} )</div>
-<h1 style="margin:14px 0 0;font-size:clamp(54px,11vw,170px);font-weight:600;letter-spacing:-0.07em;line-height:.86">{{ cs.name }}</h1>
+<h1 style="margin:14px 0 0;font-size:{{ cs.hs }};font-weight:600;letter-spacing:-0.07em;line-height:.86">{{ cs.name }}</h1>
 </div>
 <div style="grid-column:span 6;display:flex;flex-direction:column;gap:16px">
 <p style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.55;font-weight:500">{{ cs.lead }}</p>
@@ -781,7 +781,7 @@ class Component extends DCLogic {
     const cat = CAT_OF(id), catInfo = CATS.find(x => x.key === cat);
     const order = CASES.filter(x => x.id !== 'logo');
     const ni = (order.findIndex(x => x.id === id) + 1) % order.length, next = order[ni];
-    const out = { id, num: pad(ci + 1), name: c.name, sphere: c.sphere, lead: c.lead, did: c.did || [], hasNote: !!c.note, note: c.note || '',
+    const out = { id, num: pad(ci + 1), name: c.name, hs: c.name.split(/\s+/).some(w => w.length > 8) ? 'clamp(44px,6.4vw,100px)' : 'clamp(54px,11vw,170px)', sphere: c.sphere, lead: c.lead, did: c.did || [], hasNote: !!c.note, note: c.note || '',
       hasLink: !!c.link, linkLabel: c.link ? c.link[0] : '', linkHref: c.link ? c.link[1] : '',
       hasDemo: !!c.demo, demoLabel: c.demo ? c.demo[0] : '', demoHref: c.demo ? c.demo[1] : '',
       colors: (c.colors || []).map(hex => ({ hex, fg: lum(hex) > 0.4 ? '#16130F' : '#F6F4F1' })),
