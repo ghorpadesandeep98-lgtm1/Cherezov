@@ -724,6 +724,12 @@ class Component extends DCLogic {
     this.observe();
     this.onImgLoad = e => { const t = e.target; if (t && t.tagName === 'IMG') t.classList.remove('ld'); };
     this.onImgErr = e => { const t = e.target; if (!t || t.tagName !== 'IMG') return; const n = +(t.dataset.retry || 0); if (n >= 3) { t.classList.remove('ld'); return; } t.dataset.retry = n + 1; const base = t.src.split('?')[0]; setTimeout(() => { t.src = base + '?r=' + (n + 1); }, 500 * (n + 1)); };
+    this.onClickGoal = e => { const a = e.target && e.target.closest && e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
+      if (/t\.me\//.test(h)) this.goal('click_telegram'); else if (h.startsWith('tel:')) this.goal('click_phone'); else if (h.startsWith('mailto:')) this.goal('click_email');
+      else if (h === '#contact') this.goal('click_cta_contact'); else if (/^https?:/.test(h) && !h.includes('olgapegushina.ru')) this.goal('click_outbound', { url: h }); };
+    document.addEventListener('click', this.onClickGoal, true);
+    this.onScrollGoal = () => { const d = document.documentElement; if (!this.sc90 && (window.scrollY + innerHeight) / d.scrollHeight > 0.9) { this.sc90 = 1; this.goal('scroll_90'); } };
+    window.addEventListener('scroll', this.onScrollGoal, { passive: true });
     document.addEventListener('load', this.onImgLoad, true);
     document.addEventListener('error', this.onImgErr, true);
     this.prepImgs();
@@ -743,8 +749,12 @@ class Component extends DCLogic {
     if (!this.io) this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     requestAnimationFrame(() => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io.observe(el)));
   }
+  goal(name, params) { try { if (window.ym) window.ym(115363338, 'reachGoal', name, params || {}); } catch (e) {} }
+  hit() { try { if (window.ym) window.ym(115363338, 'hit', location.href, { title: document.title, referer: this.lastUrl || document.referrer }); this.lastUrl = location.href; } catch (e) {} }
   fromHash(first) {
     const h = decodeURIComponent((location.hash || '').slice(1));
+    if (!first) this.hit();
+    if (h.startsWith('case-')) this.goal('open_case', { case: h.slice(5) });
     if (h.startsWith('works-')) { const k = h.slice(6); if (CATS.some(c => c.key === k)) return this.setState({ view: 'works', cat: k, menu: false }, () => window.scrollTo(0, 0)); }
     if (h.startsWith('case-')) { const id = h.slice(5); if (CASES.some(c => c.id === id)) return this.setState({ view: 'case', caseId: id, menu: false }, () => window.scrollTo(0, 0)); }
     if (h === 'resume') return this.setState({ view: 'resume', menu: false }, () => window.scrollTo(0, 0));
@@ -756,6 +766,7 @@ class Component extends DCLogic {
     if (view === 'works') st.cat = extra;
     if (view === 'case') st.caseId = extra;
     this.setHash(view === 'works' ? 'works-' + extra : view === 'case' ? 'case-' + extra : view === 'resume' ? 'resume' : '');
+    this.hit(); if (view === 'case') this.goal('open_case', { case: extra }); if (view === 'works') this.goal('open_works', { cat: extra }); if (view === 'resume') this.goal('open_resume');
     this.setState(st, () => window.scrollTo({ top: 0, behavior: 'auto' }));
   }
   scrollTo(id) {
@@ -769,10 +780,10 @@ class Component extends DCLogic {
     if (this.state.view !== 'home' || this.state.menu) this.setState({ view: 'home', menu: false }, () => anchor ? this.scrollTo(anchor) : window.scrollTo(0, 0));
     else anchor ? this.scrollTo(anchor) : window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  openLb(items, i, group) { this.setState({ lb: { items, i, group } }); document.body.style.overflow = 'hidden'; }
+  openLb(items, i, group) { this.goal('open_image', { group }); this.setState({ lb: { items, i, group } }); document.body.style.overflow = 'hidden'; }
   closeLb() { this.setState({ lb: null }); document.body.style.overflow = ''; }
   step(d) { this.setState(s => { const n = s.lb.items.length; return { lb: { ...s.lb, i: (s.lb.i + d + n) % n } }; }); }
-  openStrat(s) { this.setState({ strat: s }); document.body.style.overflow = 'hidden'; }
+  openStrat(s) { this.goal(s.partial ? 'open_commercial' : 'open_strategy', { name: s.name }); this.setState({ strat: s }); document.body.style.overflow = 'hidden'; }
   closeStrat() { this.setState({ strat: null }); document.body.style.overflow = ''; }
   pv(f) { return e => { if (e && e.preventDefault) e.preventDefault(); f(); }; }
 
@@ -845,7 +856,7 @@ class Component extends DCLogic {
       facts4: [{ k: 'Опыт', v: '13', d: 'лет в маркетинге' }, { k: 'Работы', v: '30+', d: 'брендбуков и логобуков' }, { k: 'Команда', v: '40', d: 'человек, два отдела' }, { k: 'Регионы', v: '4', d: 'новых запустила с командой' }],
       strats: STRATEGIES.map((s, i) => ({ ...s, n: pad(i + 1), bg: STRAT_COLORS[i][0], fg: STRAT_COLORS[i][1], line: STRAT_COLORS[i][1] === '#fff' ? 'rgba(255,255,255,.25)' : 'rgba(17,17,17,.2)', open: () => this.openStrat({ name: s.name + ' — «' + s.idea + '»', url: s.url, kicker: 'Коммуникационная стратегия · ' + s.city }) })),
       openCommercial: () => this.openStrat({ name: 'Коммерческая стратегия ЖК', url: CM, kicker: 'Продукт, УТП, воронка продаж', partial: true }),
-      stratRequest: this.pv(() => { this.closeStrat(); this.goHome('contact'); }),
+      stratRequest: this.pv(() => { this.goal('request_commercial'); this.closeStrat(); this.goHome('contact'); }),
       stratOpen: !!strat, sm, closeStrat: () => this.closeStrat(),
       topAwards: [{ big: 'Девелопер года', t: 'Federal Urban Awards', org: 'Премия', y: '2024' }, { big: 'Топ-4', t: 'застройщиков России по потребительским качествам жилья', org: 'ЕРЗ', y: '2025' }, { big: '7 наград', t: 'главного градостроительного конкурса ТОП ЖК', org: 'ТОП ЖК', y: '2025' }],
       awYears: [
@@ -863,11 +874,11 @@ class Component extends DCLogic {
       sendForm: e => { e.preventDefault(); if (this.state.form === 'busy') return;
         const n = (this.rName.current && this.rName.current.value.trim()) || '', c = (this.rContact.current && this.rContact.current.value.trim()) || '', t = (this.rTask.current && this.rTask.current.value.trim()) || '';
         if (!c) { this.setState({ form: 'need' }); if (this.rContact.current) this.rContact.current.focus(); return; }
-        this.setState({ form: 'busy' });
+        this.setState({ form: 'busy' }); this.goal('form_submit');
         fetch('https://formsubmit.co/ajax/pos.720@yandex.ru', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ 'Имя': n, 'Контакт': c, 'Задача': t, 'Страница': location.href, _subject: 'Новая заявка с сайта olgapegushina.ru', _template: 'table', _captcha: 'false' }) })
-          .then(r => r.json()).then(j => { if (String(j.success) !== 'true') throw 0; this.setState({ form: 'ok' }); [this.rName, this.rContact, this.rTask].forEach(x => { if (x.current) x.current.value = ''; }); })
-          .catch(() => { this.setState({ form: 'err' }); window.location.href = 'mailto:pos.720@yandex.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(`Имя: ${n}
+          .then(r => r.json()).then(j => { if (String(j.success) !== 'true') throw 0; this.goal('form_sent'); this.setState({ form: 'ok' }); [this.rName, this.rContact, this.rTask].forEach(x => { if (x.current) x.current.value = ''; }); })
+          .catch(() => { this.goal('form_error'); this.setState({ form: 'err' }); window.location.href = 'mailto:pos.720@yandex.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(`Имя: ${n}
 Контакт: ${c}
 Задача: ${t}`); }); },
       formBusy: this.state.form === 'busy', formBtn: this.state.form === 'busy' ? 'Отправляю…' : 'Отправить',

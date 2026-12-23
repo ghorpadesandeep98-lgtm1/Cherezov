@@ -1957,3 +1957,19 @@
     }
   } catch (e) {}
 })();
+
+// Яндекс.Метрика 115363338 (аккаунт pos.720): Вебвизор, карта кликов, отказы, внешние ссылки.
+// Если Тильда уже вставила этот же счётчик из настроек сайта — второй раз не ставим.
+(function () {
+  try {
+    var ID = 115363338;
+    if (window['yaCounter' + ID] || document.querySelector('script[src*="tag.js?id=' + ID + '"]')) return;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ID, 'ym');
+    window.ym(ID, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true, trackHash: false });
+  } catch (e) {}
+})();
